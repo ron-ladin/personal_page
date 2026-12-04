@@ -107,6 +107,7 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 <h1>Ron Ladin</h1>
 <p class="aim">Software developer, looking for my first role in backend or networking.</p>
 <p class="soft passion">I'm passionate and curious about backend development and networking: how servers handle many clients at once, how data moves between machines, and what keeps a system fast and reliable. Right now I'm deepening my knowledge of distributed systems. So far I've built an exam scheduler for a whole university, a multithreaded C++ file server, and apps my family uses every day.</p>
+<div class="reach"><a href="mailto:ronladin99@gmail.com"><span data-spr="mail" data-s="2"></span>ronladin99@gmail.com</a><a href="tel:+972548161517"><span data-spr="phone" data-s="2"></span>054-816-1517</a></div>
 <div class="row hero-cta"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#academics">Academics</a><a class="btn" href="#contact">Contact me</a></div>
 </div>
 <aside class="snap" aria-label="At a glance">
@@ -411,21 +412,21 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 
 <style>
 /* Pixel pass: PICO-8 palette, square corners, hard shadows, pixel type. The player walks the route. */
-:root{--bg:#1d2b53;--raise:#26346a;--raise2:#2e3d78;--ink:#fff1e8;--soft:#c2c3c7;--amber:#ffec27;--line:#3f4f8f;--hard:#0b1230}
+:root{--bg:#0e0f1c;--raise:#181a2e;--raise2:#20233d;--ink:#f2ecdf;--soft:#a9abbe;--amber:#ffec27;--line:#2e3252;--hard:#030409}
 *,*::before,*::after{border-radius:0!important}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(#ffffff22 1px,transparent 1.5px),radial-gradient(#ffffff14 1px,transparent 1.5px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(#ffffff14 1px,transparent 1.5px),radial-gradient(#ffffff0a 1px,transparent 1.5px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px}
 h1,h2,h3,h4,.kicker,.btn,.bar ol a,.brand,.role,.snaphead,.pill,.step b,.facts span,.stats span,.gr b,.shead b,.ptop b{font-family:"Pixelify Sans",monospace!important;letter-spacing:.02em}
 h1{font-weight:700!important;letter-spacing:.01em}h2{font-weight:500!important}h3,h4{font-weight:500!important}
-.top h1{font-size:clamp(3.2rem,8.5vw,6.6rem)!important;color:var(--ink);text-shadow:5px 5px 0 #ff004d}
+.top h1{font-size:clamp(3.2rem,8.5vw,6.6rem)!important;color:var(--ink);text-shadow:5px 5px 0 #7e2553}
 .kicker{color:#29adff!important;text-transform:none}
-.btn{border:3px solid var(--ink)!important;color:var(--ink)!important;background:var(--raise)!important;box-shadow:4px 4px 0 var(--hard);font-weight:500!important;transition:transform .08s,box-shadow .08s}
+.btn{border:3px solid #3a3e63!important;color:var(--ink)!important;background:var(--raise)!important;box-shadow:4px 4px 0 var(--hard);font-weight:500!important;transition:transform .08s,box-shadow .08s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hard)}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--hard)}
 .btn.fill{background:var(--amber)!important;color:#111019!important;border-color:#111019!important}
 .panel,.snap,.card,.ldet,.mine,.step,.win,.sheet{border:3px solid #111019!important;box-shadow:6px 6px 0 var(--hard)!important;background:var(--raise)!important}
 .chest.panel{border:3px dashed var(--amber)!important}
 .facts span,.stats span{border:2px solid var(--line)!important;background:#ffffff08}
 .role{border:3px solid var(--amber)!important;color:var(--amber)!important;background:#ffec2712}
-.bar{background:#1d2b53f2!important;border-bottom:3px solid #111019}
+.bar{background:#0e0f1cf2!important;border-bottom:3px solid #111019}
 .bar .brand{display:flex!important;align-items:center;gap:10px;font-size:1.1rem!important}
 .bar ol a.on{background:var(--amber)!important;color:#111019!important}
 .bar ol a.cta{border:2px solid var(--amber)!important}
@@ -440,7 +441,7 @@ h1{font-weight:700!important;letter-spacing:.01em}h2{font-weight:500!important}h
 .trail .next{stroke:#ff004d;stroke-width:4;stroke-dasharray:6 12;opacity:.8}
 #walker{position:absolute;left:0;top:0;z-index:3;pointer-events:none;filter:drop-shadow(3px 3px 0 #0b1230);will-change:transform}
 #walker svg,.scene svg,.spr{image-rendering:pixelated}
-.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:18px;height:150px;margin:-8px -8px 8px;padding:0 20px 14px;background:linear-gradient(#29adff22,transparent);border-bottom:3px solid #111019;overflow:hidden}
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:18px;height:150px;margin:-8px -8px 8px;padding:0 20px 14px;background:#0a0b16;border-bottom:3px solid #111019;overflow:hidden}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#008751 0 14px,#00e436 14px 28px)}
 .scene>span{position:relative;z-index:1;margin-bottom:12px}
 .bubble{position:absolute;left:50%;top:14px;transform:translateX(-58%);background:var(--ink);color:#111019;font:500 15px "Pixelify Sans",monospace;padding:8px 12px;border:3px solid #111019;white-space:nowrap;z-index:2}
@@ -467,14 +468,17 @@ h1{font-weight:700!important;letter-spacing:.01em}h2{font-weight:500!important}h
 .spk{position:absolute;width:8px;height:8px;background:var(--amber);opacity:0;box-shadow:8px 0 0 #fff1e8,-8px 0 0 #fff1e8,0 8px 0 #fff1e8,0 -8px 0 #fff1e8}
 .vault.open .spk{animation:twinkle 1.2s steps(3) infinite}
 @keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
-.mapwrap .map canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.mapwrap .map canvas{filter:brightness(.82) saturate(.9);display:block;width:100%;height:100%;image-rendering:pixelated}
 .roll{background:#ab5236!important;border:3px solid #111019!important;box-shadow:none!important}
+.reach{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}.reach a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:500 17px "IBM Plex Mono",monospace;border-bottom:2px solid var(--amber);padding-bottom:2px}.reach a:hover{color:var(--amber)}
 @media(max-width:860px){.bar .brand{justify-content:flex-start!important}}
 @media(max-width:760px){.scene{height:130px}.bubble{font-size:13px}#walker{opacity:.95}}
 @media (prefers-reduced-motion:reduce){.vault.open .pcoin,.vault.open .spk{animation:none}}
 </style>
 <script>
 const PAL={"k": "#111019", "w": "#fff1e8", "y": "#ffec27", "o": "#ffa300", "r": "#ff004d", "g": "#00e436", "G": "#008751", "b": "#29adff", "B": "#1d2b53", "p": "#7e2553", "n": "#ab5236", "s": "#ffccaa", "l": "#c2c3c7", "d": "#5f574f", "v": "#83769c", "h": "#4a2f22", "P": "#ff77a8", "N": "#6b3a1e"},SPR={"walk1":["...hhhhhh...","..hhhhhhhh..",".hhhhhhhhhh.",".hhsssssshh.",".hssssssssh.",".hskssssksh.",".hssssssssh.","..sssnnsss..","...ssssss...","..bbbbbbbb..",".bbbbwwbbbb.","bbbbbwwbbbbb","sbbbbbbbbbbs","s.bbbbbbbb.s","..bbbbbbbb..","..BBBB.BBBB.","..BBB...BBB.","..kkk...kkk."],"walk2":["...hhhhhh...","..hhhhhhhh..",".hhhhhhhhhh.",".hhsssssshh.",".hssssssssh.",".hskssssksh.",".hssssssssh.","..sssnnsss..","...ssssss...","..bbbbbbbb..",".bbbbwwbbbb.","bbbbbwwbbbbb","sbbbbbbbbbbs","s.bbbbbbbb.s","..bbbbbbbb..","..BBBBBBBB..","...BBB.BBB..","...kkk.kkk.."],"blink":["...hhhhhh...","..hhhhhhhh..",".hhhhhhhhhh.",".hhsssssshh.",".hssssssssh.",".hssssssssh.",".hssssssssh.","..sssnnsss..","...ssssss...","..bbbbbbbb..",".bbbbwwbbbb.","bbbbbwwbbbbb","sbbbbbbbbbbs","s.bbbbbbbb.s","..bbbbbbbb..","..BBBB.BBBB.","..BBB...BBB.","..kkk...kkk."],"laptop":["..llllllllllll..","..lBBBBBBBBBBl..","..lBggggBBBBBl..","..lBBBBBBBBBBl..","..lBybbbbbBBBl..","..lBwwBBBBBBBl..","..lBBBBBBBBBBl..","..llllllllllll..","dlllllllllllllld","ddddddkkkkdddddd","................"],"cap":["............",".....ww.....","...wwwwww...",".wwwwwwwwww.","...wwwwww.y.","...vvvvvv.y.","...vvvvvv.y.","....vvvv..yy","............","............"],"trophy":["..yyyyyyyy..","yyyyyyyyyyyy","y.yyywyyyy.y","y.yywyyyyy.y",".yyyyyyyyyy.","...yyyyyy...","....yyyy....",".....yy.....",".....yy.....","...oooooo...","...oooooo..."],"server":["llllllllllll","lkkkkkkkkgkl","llllllllllll","lkkkkkkkkykl","llllllllllll","lkkkkkkkkgkl","llllllllllll",".d........d."],"code":["...b...y.b...","..b....y..b..",".b....y....b.","b.....y.....b",".b....y....b.","..b..y....b..","...b.y...b..."],"net":[".....ggg....",".....ggg....",".....ggg....","......l.....","......l.....",".....lll....","....l...l...","...l.....l..",".glg.....glg",".ggg.....ggg",".ggg.....ggg","............"],"bulb":["...yyyy...","..yyyyyy..",".yyywyyyy.",".yywyyyyy.",".yyyyyyyy.","..yyyyyy..","...yyyy...","...llll...","...dddd...","...llll...","....dd...."],"git":["..g.......","..g....o..","..g...o.o.","..g....o..","..g...o...","..g..o....","..g.o.....","..go......","..g.......",".ggg......","..g......."],"coin":["..yyyy..",".yyoyyy.","yyyoyyyo","yyyoyyyo","yyyoyyyo","yyyoyyyo",".yyyyyo.","..oooo.."],"chestC":["....................",".kkkllkkkkkkkkllkkk.",".koolloooooooollook.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".kkkllkkkkkkkkllkkk.",".kkkllkkkyykkkllkkk.",".knnllnnkkkknnllnnk.",".knnllnnkkkknnllnnk.",".knnllnnnnnnnnllnnk.",".kNNllNNNNNNNNllNNk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".kkkllkkkkkkkkllkkk.","...................."],"chestO":[".kkkkkkkkkkkkkkkkkk.",".khhhhhhhhhhhhhhhhk.",".khhhwwhhhhooohhhhk.",".kkyyyyyyyyyyyyyykk.","...yyyyyyyyyyyyyy...","....................","........kkkk........",".kkkllkkkyykkkllkkk.",".knnllnnkkkknnllnnk.",".knnllnnkkkknnllnnk.",".knnllnnnnnnnnllnnk.",".kNNllNNNNNNNNllNNk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".knnllnnnnnnnnllnnk.",".kkkllkkkkkkkkllkkk.","...................."],"calendar":["....l......l....","....l......l....",".kkklkkkkkklkkk.",".krrlrrrrrrlrrk.",".krrrkrrrrkrrrk.",".krrrrrrrrrrrrk.",".kwwwwwwwwwwwwk.",".kwwwwwwwwwwwwk.",".kwllwllwbbwllk.",".kwllwllwbbwllk.",".kwwwwwwwwwwwwk.",".kwllwggwllwllk.",".kwllwggwllwllk.",".kwwwwkkkkwwwwk.",".kkkkkkkkkkkkkk.","................"],"robot":["..kkkkkkkkkkkk..","..kllllllllllk..","..kddddddddgyk..","..kddwdddwdddk..","..kllllllllllk..","..kllllllllllk..","ddkddddddddgykdd","ddkddddddddddkdd","ddkllllllllllkdd","ddkllllllllllkdd","..kddddddddgyk..","..kddddddddddk..","..kllllllllllk..","..kkkkkkkkkkkk..","....dd....dd....","....dd....dd....","....dd....dd....","...kkkk..kkkk..."],"baby":["....hh......","...sssss....","..sssssss...","..skssksss..","..sssssss...","..ssPPsss...","...sssss....","..PPPPPPP...",".PPPwwPPPP..",".sPPPPPPPs..","..PPPPPPP...","..ss...ss..."],"dumbbell":["dd..........dd","dd..........dd","ddlllllllllldd","ddlllllllllldd","dd..........dd","dd..........dd"],"logo":["......................","................ggg...",".wwww...w.......ggg...",".w...w..w.......ggg...",".w...w..w........l....",".wwww...w........ll...",".w.w....w.......l..l..",".w..w...w.....bbb..yyy",".w...w..wwwww.bbb..yyy","..............bbb..yyy","......................"]};
+SPR.mail=["kkkkkkkkkkkk","kwwwwwwwwwwk","kkwwwwwwwwkk","kwkwwwwwwkwk","kwwkwwwwkwwk","kwwwkkkkwwwk","kwwwwwwwwwwk","kkkkkkkkkkkk"].map(r=>r.replace(/k/g,"y"));
+SPR.phone=["..kkkkkk..","..kbbbbk..","..kbbbbk..","..kbbbbk..","..kbbbbk..","..kkkkkk..","..kkyykk..","..kkkkkk.."].map(r=>r.replace(/k/g,"l"));
 function spr(n,sc){const R=SPR[n],w=Math.max(...R.map(r=>r.length)),h=R.length;let o="";R.forEach((r,y)=>{let x=0;while(x<r.length){const c=r[x];let e=x;while(e<r.length&&r[e]===c)e++;if(c!==".")o+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${PAL[c]}"/>`;x=e}});return`<svg class="spr" viewBox="0 0 ${w} ${h}" width="${w*sc}" height="${h*sc}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
 document.querySelectorAll("[data-spr]").forEach(el=>el.innerHTML=spr(el.dataset.spr,+el.dataset.s||3));
 const ICON={code:"code",cap:"cap",trophy:"trophy",layers:"server",term:"laptop",net:"net",spark:"bulb",git:"git"};
