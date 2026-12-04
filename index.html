@@ -51,37 +51,44 @@ nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:no
 <div class="pitch" id="pitch" aria-hidden="true"><svg viewBox="0 0 1050 680"><rect x="10" y="10" width="1030" height="660"/><line x1="525" y1="10" x2="525" y2="670"/><circle cx="525" cy="340" r="91"/><rect x="10" y="138" width="165" height="404"/><rect x="875" y="138" width="165" height="404"/><rect x="10" y="248" width="55" height="184"/><rect x="985" y="248" width="55" height="184"/></svg></div>
 <div class="intro">
 <h1>Ron Ladin</h1>
-<p class="lead">Before I wrote code, I spent nine years as a football player, including Israel's national team. Now I study Software Engineering at Bar-Ilan and build backends, systems and apps.</p>
+<p class="lead">Until I was 19, I played football for Hapoel Ra'anana and for Israel's under-16 national team. What pulled me into software was solving hard problems: you think something through, and suddenly there's a finished product you didn't believe you could build. At first it felt like magic. Now I'm in my third year of Software Engineering at Bar-Ilan.</p>
 <div class="story" id="story">
-<div class="beat"><small>On the pitch</small><h3>Nine years of football</h3><p>Including Israel's national team. Daily training, playing for the team and owning the result.</p></div>
+<div class="beat"><small>On the pitch</small><h3>Football, until 19</h3><p>Hapoel Ra'anana, and Israel's under-16 national team.</p></div>
 <div class="beat"><small>At Bar-Ilan</small><h3>Software Engineering</h3><p>Third year, GPA 85, graduating summer 2028. 97 in Computer Structure, 94 in Operating Systems.</p></div>
-<div class="beat"><small>Now</small><h3>Backend, systems and AI</h3><p>Open to full-time and student positions.</p><div class="row" style="margin-top:12px"><a class="btn fill" href="#contact">Get in touch</a></div></div>
+<div class="beat"><small>Now</small><h3>Looking for a team</h3><p>One I can learn from and grow with as a backend or networking developer, where AI is part of the daily work. Full-time or as a student.</p><div class="row" style="margin-top:12px"><a class="btn fill" href="#contact">Get in touch</a></div></div>
 </div>
 </div>
 <div class="hint">Scroll to my projects<i></i></div>
 </header>
 
 <style>
-.deck{position:relative;height:calc(var(--n) * 100vh + 100vh)}
+.snap{position:absolute;left:0;width:1px;height:1px}
+.deck{position:relative;height:calc(var(--n) * 70vh + 100vh)}
 .view{position:sticky;top:0;height:100vh;perspective:1400px;perspective-origin:50% 30%;overflow:hidden}
-.win{position:absolute;left:50%;top:52%;width:min(1000px,92vw);height:min(620px,78vh);margin:calc(min(620px,78vh) / -2) 0 0 calc(min(1000px,92vw) / -2);background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 50px 100px -30px #000;transform-origin:50% 100%;will-change:transform,clip-path;display:flex;flex-direction:column}
+.win{position:absolute;left:50%;top:52%;width:min(1040px,92vw);height:min(640px,80vh);margin:calc(min(640px,80vh) / -2) 0 0 calc(min(1040px,92vw) / -2);background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 50px 100px -30px #000;transform-origin:50% 100%;will-change:transform,clip-path,opacity;display:flex;flex-direction:column;backface-visibility:hidden}
+.win::after{content:"";position:absolute;inset:0;border-radius:18px;background:#0c080e;opacity:var(--dim,0);pointer-events:none}
 .bar{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
 .bar b{color:var(--ink);font-weight:700}.bar .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px}
 .bar .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
 .body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,36px);align-items:center}
-.body h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin-bottom:12px}
+.wideb{grid-template-columns:.85fr 1.3fr}
+.body h2{font-size:clamp(1.8rem,3.4vw,2.7rem);margin-bottom:12px}
 .body ul{padding-left:18px;margin-top:12px;font-size:15px}.body li{margin-bottom:6px}.body li::marker{color:var(--amber)}
-.wideb{grid-template-columns:.8fr 1.4fr}
 .tag{font-size:14px;color:var(--amber);margin-top:10px}
 .media{height:100%;min-height:0;display:grid;place-items:center}
-.phone{height:100%;max-height:520px;aspect-ratio:1/2;border:7px solid #0c090e;border-radius:32px;background:#000;object-fit:cover;box-shadow:0 0 70px -25px #f0b26488}
-.wide{width:100%;max-height:100%;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);background:#000;object-fit:cover}
-.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .3s}
-.rail.show{opacity:1}
+.play{position:relative;display:block;height:100%;max-height:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:32px}
+.play video,.play img{display:block;height:100%;width:100%;object-fit:cover;border-radius:inherit}
+.play.phone{aspect-ratio:1/2;max-height:540px;border:7px solid #0c090e;box-shadow:0 0 70px -25px #f0b26488}
+.play.wide{width:100%;height:auto;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line)}
+.play .pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#140f17e6;color:var(--ink);border:1px solid var(--amber);border-radius:30px;padding:8px 14px;font:700 13px Manrope,sans-serif;white-space:nowrap;transition:transform .25s}
+.play:hover .pill,.play:focus-visible .pill{transform:translateX(-50%) translateY(-4px);background:var(--amber);color:var(--bg)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13px;color:var(--soft)}.stats b{color:var(--ink)}
+.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.rail.show{opacity:1;pointer-events:auto}
 .rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--soft)}
 .rail button span{opacity:0;transition:opacity .2s}.rail button:hover span,.rail button:focus-visible span,.rail button.on span{opacity:1}
 .rail button i{width:10px;height:10px;border-radius:50%;border:1px solid var(--soft);transition:all .3s}.rail button.on i{background:var(--amber);border-color:var(--amber);transform:scale(1.3)}
-@media(max-width:760px){.body,.wideb{grid-template-columns:1fr;grid-auto-rows:auto;align-content:start;overflow-y:auto;gap:14px}.body>*{min-height:auto}.body ul,.tag{display:none}.body h2{font-size:1.6rem}.media{height:auto;order:-1}.phone{height:36vh}.win{top:50%}.rail{display:none}.iso{min-height:240px}.stack{scale:.75}}
+@media(max-width:760px){.body,.wideb{grid-template-columns:1fr;grid-auto-rows:auto;align-content:start;overflow-y:auto;gap:14px}.body>*{min-height:auto}.body ul,.tag{display:none}.body h2{font-size:1.55rem}.media{height:auto;order:-1}.play.phone{height:34vh}.rail{display:none}}
 </style>
 <main id="main">
 <div class="deck" id="deck">
@@ -91,57 +98,40 @@ nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:no
 <div class="bar"><b>Baby Log</b>built with AI<span class="live">live demo</span></div>
 <div class="body">
 <div><h2>A family diary for a newborn</h2>
-<p class="soft">Built for my sister. Feeding and sleep timers, diapers, growth and milestones, shared live between family members through Supabase.</p>
-<ul><li>Breastfeeding timer that tracks each side and suggests the next one.</li><li>A 24-hour dial of the day, a weekly chart and a night mode.</li></ul>
+<p class="soft">My sister needed a way to keep track of her baby, so I built her one with Claude. Today the whole family uses it: both parents, the grandparents and the uncles, each from their own phone.</p>
 <p class="tag">Built with Claude Code. Interface in Hebrew.</p>
 <div class="row"><a class="btn" href="https://ron-ladin.github.io/baby" target="_blank" rel="noopener">Open Baby Log</a></div></div>
-<div class="media"><video class="phone" src="baby.mp4" poster="baby.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Baby Log with made-up data and fast-forwarded timers"></video></div>
+<div class="media"><button class="play phone" data-player="baby" aria-label="Play the Baby Log demo full screen"><video src="baby.mp4" poster="baby.jpg" muted loop playsinline preload="metadata"></video><span class="pill">Watch full screen</span></button></div>
 </div></article>
 
 <article class="win" data-name="Fitness Log">
 <div class="bar"><b>Fitness Log</b>built with AI<span class="live">live demo</span></div>
 <div class="body">
 <div><h2>Workouts, runs and meals, offline</h2>
-<p class="soft">Workout templates that remember last session's weights, run pacing, and nutrition from Israel's national food database with barcode scanning.</p>
-<ul><li>All data stays on the phone and works without a connection.</li><li>Charts for the last eight weeks and personal records.</li></ul>
+<p class="soft">My own training log. It remembers what I lifted last time, tracks my runs, and counts meals from Israel's national food database or a barcode scan.</p>
 <p class="tag">Built with Claude Code. Interface in Hebrew.</p>
 <div class="row"><a class="btn" href="https://ron-ladin.github.io/fitlog" target="_blank" rel="noopener">Open Fitness Log</a></div></div>
-<div class="media"><video class="phone" src="fitlog.mp4" poster="fitlog.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Fitness Log with made-up data"></video></div>
+<div class="media"><button class="play phone" data-player="fitlog" aria-label="Play the Fitness Log demo full screen"><video src="fitlog.mp4" poster="fitlog.jpg" muted loop playsinline preload="metadata"></video><span class="pill">Watch full screen</span></button></div>
 </div></article>
 
 <article class="win" data-name="Syncademic">
 <div class="bar"><b>Syncademic</b>team of 5<span class="live">recorded run</span></div>
 <div class="body wideb">
 <div><h2>Conflict-free exam timetables</h2>
-<p class="soft">A desktop app that solves university exam scheduling as a constraint-satisfaction problem.</p>
-<ul><li>I designed the six-layer architecture and the backtracking solver with the MRV heuristic.</li><li>I drove testing with pytest.</li></ul>
-<p class="tag">Python, PyQt6, multiprocessing, pytest</p>
-<div class="row"><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">View code</a></div></div>
-<div class="media"><video class="wide" src="syncademic.mp4" poster="syncademic.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Syncademic generating schedules from sample data"></video></div>
+<p class="soft">An app that builds conflict-free exam timetables for a university. The hard part was producing so many options in a short time. It was also my first project with Claude as a real partner.</p>
+<div class="stats"><span><b>6</b> layers</span><span><b>971</b> tests</span><span>Python, PyQt6</span></div>
+<div class="row"><button class="btn fill" data-case="sync">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">Code</a></div></div>
+<div class="media"><button class="play wide" data-player="sync" aria-label="Play the Syncademic demo full screen"><video src="syncademic.mp4" poster="syncademic.jpg" muted loop playsinline preload="metadata"></video><span class="pill">Watch the full demo, step by step</span></button></div>
 </div></article>
 
-<style>
-.iso{width:100%;height:100%;min-height:260px;display:grid;place-items:center;perspective:900px;cursor:grab;touch-action:pan-y;user-select:none}
-.iso:active{cursor:grabbing}
-.stack{position:relative;width:240px;height:150px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz,-38deg))}
-.layer{position:absolute;inset:0;border-radius:14px;border:1px solid var(--amber);background:#2a213199;backdrop-filter:blur(2px);display:grid;place-items:center;font-weight:700;font-size:14px;transform:translateZ(calc(var(--i) * 62px));transition:transform .4s,background .3s;box-shadow:0 0 30px -10px #f0b26466}
-.layer:hover,.layer.on{background:var(--amber);color:var(--bg);transform:translateZ(calc(var(--i) * 62px + 18px))}
-.layer span{transform:rotateZ(calc(var(--rz,-38deg) * -1))}
-.cap{min-height:3em;font-size:14px;text-align:center;margin-top:8px}
-</style>
 <article class="win" data-name="Cloud File Manager">
-<div class="bar"><b>Cloud File Manager</b>team of 2<span class="live">drag to rotate</span></div>
+<div class="bar"><b>Cloud File Manager</b>team of 2<span class="live">architecture</span></div>
 <div class="body">
 <div><h2>A Google Drive-inspired system</h2>
-<p class="soft">Web and mobile clients talk to a Node.js API, which keeps metadata in MongoDB and hands raw files to a multithreaded C++ TCP server.</p>
-<ul><li>I designed the layered architecture and helped build the C++ server's thread pool.</li><li>I built parts of the API: JWT authentication, files and sharing. All of it runs in Docker Compose.</li></ul>
-<div class="row"><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">View code</a></div></div>
-<div class="media"><div style="width:100%"><div class="iso" id="iso" aria-label="Architecture layers, drag to rotate"><div class="stack" id="stackEl">
-<div class="layer" style="--i:0" data-d="C++ TCP server: a thread pool serves many clients safely and stores the raw files."><span>C++ TCP server</span></div>
-<div class="layer" style="--i:1" data-d="MongoDB: users, file metadata and sharing permissions."><span>MongoDB</span></div>
-<div class="layer" style="--i:2" data-d="Node.js and Express REST API with JWT authentication."><span>Node.js API</span></div>
-<div class="layer" style="--i:3" data-d="React on the web and React Native on mobile."><span>React clients</span></div>
-</div></div><p class="cap soft" id="cap">Hover or tap a layer to see what it does.</p></div></div>
+<p class="soft">Web and mobile clients, a Node.js REST API, MongoDB, and a multithreaded C++ TCP server that compresses and stores the files.</p>
+<div class="stats"><span><b>5</b> layers</span><span>C++, Node.js, React Native</span><span>Docker</span></div>
+<div class="row"><button class="btn fill" data-case="drive">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">Code</a></div></div>
+<div class="media"><button class="play phone" data-case="drive" aria-label="Open the Cloud File Manager breakdown"><img src="drive-1.jpg" alt="My Drive screen of the mobile app"><span class="pill">Open the breakdown</span></button></div>
 </div></article>
 
 <style>
@@ -155,10 +145,10 @@ nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:no
 <div class="bar"><b>About</b>education and skills</div>
 <div class="body">
 <div><h2>How I work</h2>
-<p class="soft">I own projects from architecture to tests and documentation. With AI, I plan the modules and edge cases first, design with UML, then pair on code and read every suggestion before it goes in.</p>
+<p class="soft">I like to plan before I code: the modules, the edge cases and the tests come first. I use Claude every day, and I don't merge code I can't explain.</p>
 <p class="tag">Python, Java, C, C++, JavaScript, Node.js, React, React Native, FastAPI, MongoDB, Docker, Linux, Bash</p>
 <p class="soft" style="font-size:15px;margin-top:10px">Hebrew (native), English (fluent)</p></div>
-<div class="media"><div class="bars" id="bars">
+<div class="media"><div class="bars">
 <p><b>B.Sc. Software Engineering, Bar-Ilan</b><br><span class="soft">Graduating summer 2028. GPA 85.</span></p>
 <div class="gb" style="--v:97">Computer Structure<b>97</b><i></i></div>
 <div class="gb" style="--v:94">Operating Systems<b>94</b><i></i></div>
@@ -185,49 +175,245 @@ nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:no
 <div class="row"><a class="btn fill" href="https://www.linkedin.com/in/ron-ladin-88246937b/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ron-ladin" target="_blank" rel="noopener">GitHub</a></div>
 </div></section>
 
+<style>
+.case{position:fixed;inset:0;z-index:40;background:#0d0a0fcc;display:none;perspective:1600px}
+.case.open{display:block}
+.sheet{position:absolute;inset:clamp(0px,2vw,24px);background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:auto;overscroll-behavior:contain;animation:pop .55s cubic-bezier(.2,.85,.25,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(60px) rotateX(18deg) scale(.94)}}
+.shead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px clamp(18px,3vw,40px);background:#140f17f2;border-bottom:1px solid var(--line)}
+.shead b{font:500 1.2rem Fraunces,serif}.shead .x{margin-left:auto}
+.sin{max-width:1080px;margin:0 auto;padding:clamp(22px,4vw,56px) clamp(18px,3vw,40px) 80px}
+.sin h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:14px}
+.sin h3{font-size:clamp(1.5rem,3vw,2rem);margin:56px 0 8px}
+.sin>p,.sin .intro2{max-width:68ch}.sin>p+p{margin-top:12px}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:18px}
+.iso{height:520px;display:grid;place-items:end center;padding-bottom:90px;perspective:1000px;cursor:grab;touch-action:pan-y;user-select:none}
+.iso:active{cursor:grabbing}
+.stack{position:relative;width:250px;height:150px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz,-38deg))}
+.layer{all:unset;box-sizing:border-box;position:absolute;inset:0;border-radius:14px;border:1px solid var(--amber);background:#2a2131;display:grid;place-items:center;font:700 14px Manrope,sans-serif;color:var(--ink);cursor:pointer;transform:translateZ(calc(var(--i) * var(--gap,56px)));transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s;box-shadow:0 0 30px -12px #f0b26488}
+.layer.on{background:var(--amber);color:var(--bg);transform:translateZ(calc(var(--i) * var(--gap,56px) + 26px))}
+.stack.focus .layer:not(.on){opacity:.45}
+.layer span{transform:rotateZ(calc(var(--rz,-38deg) * -1));text-align:center;padding:0 10px}
+.ldet{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:260px}
+.ldet small{color:var(--amber);font-size:14px}.ldet h4{font:300 1.7rem Fraunces,serif;margin:4px 0 10px}
+.ldet code{display:inline-block;margin:10px 6px 0 0;font-size:13px;color:var(--amber);background:#140f17;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.lnav{display:flex;gap:8px;margin-top:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative}
+.step{all:unset;cursor:pointer;flex:1 1 140px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;transition:border-color .3s,transform .3s,background .3s}
+.step b{display:block;font-size:15px;margin-bottom:2px}.step span{color:var(--soft)}
+.step.on{border-color:var(--amber);transform:translateY(-4px);background:#2c2229}
+.fdet{margin-top:14px;min-height:3.4em;max-width:72ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.card{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h4{font:500 1.15rem Fraunces,serif;margin-bottom:6px}.card p{font-size:15px;color:var(--soft)}
+.mine{border-left:0;background:linear-gradient(var(--raise),var(--raise)) padding-box;border:1px solid var(--amber);border-radius:18px;padding:22px;margin-top:20px}
+.mine ul{padding-left:18px}.mine li{margin:6px 0}.mine li::marker{color:var(--amber)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:20px}
+.shots figure{flex:0 0 220px}.shots img{width:100%;border-radius:18px;border:1px solid var(--line)}.shots figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.eps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px;margin-top:16px;font-size:14px}
+.eps div{display:flex;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}.eps em{font-style:normal;color:var(--amber);min-width:56px;font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:820px){.top2,.arch{grid-template-columns:minmax(0,1fr)}.shead .soft{display:none}.cards{grid-template-columns:1fr}.eps{grid-template-columns:1fr}.iso{height:420px;padding-bottom:60px}.stack{scale:.8}}
+</style>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle"><div class="sheet" id="sheet"></div></div>
+
+<style>
+.player{position:fixed;inset:0;z-index:60;background:#07050a;display:none;flex-direction:column}
+.player.open{display:flex}
+.ptop{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--soft)}.ptop b{color:var(--ink);font:500 1.15rem Fraunces,serif}.ptop .x{margin-left:auto}
+.pmain{flex:1;min-height:0;display:grid;grid-template-columns:1fr 260px;gap:18px;padding:0 18px}
+.pvid{min-height:0;display:grid;place-items:center;position:relative}
+.pvid video{max-width:100%;max-height:100%;border-radius:12px;background:#000;cursor:pointer}
+.chaps{overflow:auto;display:flex;flex-direction:column;gap:6px}
+.chaps button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;display:flex;gap:10px}
+.chaps button span{color:var(--soft);min-width:38px}.chaps button.on{border-color:var(--amber);background:#2a2131}
+.pbar{padding:12px 18px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.track{position:relative;flex:1 1 300px;height:28px;cursor:pointer;touch-action:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:4px;background:var(--line)}
+.pfill{position:absolute;left:0;top:12px;height:4px;border-radius:4px;background:var(--amber);width:0}
+.knob{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--amber);left:0}
+.tick{position:absolute;top:8px;width:2px;height:12px;background:var(--soft);opacity:.6}
+.pbar .btn{padding:8px 14px;font-size:14px}.pbar .btn.on{background:var(--amber);color:var(--bg)}
+.time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;min-width:90px}
+@media(max-width:760px){.pmain{grid-template-columns:1fr;grid-template-rows:1fr auto}.chaps{flex-direction:row;overflow-x:auto}.chaps button{flex:none}}
+</style>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Demo player">
+<div class="ptop"><b id="ptitle"></b><span id="pnote"></span><button class="btn x" id="pclose" type="button">Close</button></div>
+<div class="pmain"><div class="pvid"><video id="pv" playsinline muted></video></div><div class="chaps" id="chaps"></div></div>
+<div class="pbar">
+<button class="btn" id="pplay" type="button">Pause</button>
+<div class="track" id="track" role="slider" aria-label="Seek" tabindex="0"><div class="pfill" id="fill"></div><div class="knob" id="knob"></div></div>
+<span class="time" id="ptime">0:00 / 0:00</span>
+<button class="btn" data-rate="0.5" type="button">0.5×</button><button class="btn on" data-rate="1" type="button">1×</button><button class="btn" data-rate="2" type="button">2×</button>
+<button class="btn" id="pfs" type="button">Full screen</button>
+</div>
+</div>
+
 <script>
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3),$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* hero: tilt the story with the pointer, flatten the pitch as you scroll */
-const hero=document.getElementById("hero"),story=document.getElementById("story"),pitch=document.getElementById("pitch");
+/* hero: tilt the story, flatten the pitch */
+const hero=$("#hero"),story=$("#story"),pitch=$("#pitch");
 hero.addEventListener("pointermove",e=>{if(still||e.pointerType!=="mouse")return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;story.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
 hero.addEventListener("pointerleave",()=>story.style.transform="");
-if(!still)addEventListener("scroll",()=>{const k=clamp(scrollY/innerHeight);pitch.style.transform=`rotateX(${64+k*20}deg) translateY(${k*10}vh)`;pitch.style.opacity=.5*(1-k)},{passive:true});
 
-/* windows that open on scroll */
-const deck=document.getElementById("deck"),wins=[...deck.querySelectorAll(".win")],rail=document.getElementById("rail");
-deck.style.setProperty("--n",wins.length);
-wins.forEach((w,i)=>{const bt=document.createElement("button");bt.innerHTML=`<span>${w.dataset.name}</span><i></i>`;bt.setAttribute("aria-label",`Open ${w.dataset.name}`);
- bt.onclick=()=>scrollTo({top:deck.offsetTop+(i+1)*(deck.offsetHeight-innerHeight)/wins.length,behavior:still?"auto":"smooth"});rail.append(bt)});
+/* windows: scroll sets a target, a smoothed value follows it */
+const deck=$("#deck"),wins=[...deck.querySelectorAll(".win")],rail=$("#rail"),N=wins.length;
+deck.style.setProperty("--n",N);
+const span=()=>deck.offsetHeight-innerHeight;
+wins.forEach((w,i)=>{const s=document.createElement("i");s.className="snap";deck.append(s);w._snap=s;
+ const bt=document.createElement("button");bt.innerHTML=`<span>${w.dataset.name}</span><i></i>`;bt.setAttribute("aria-label",`Go to ${w.dataset.name}`);
+ bt.onclick=()=>scrollTo({top:deck.offsetTop+w._snap.offsetTop,behavior:still?"auto":"smooth"});rail.append(bt)});
 const dots=[...rail.children];
-function frame(){
- const r=deck.getBoundingClientRect(),p=clamp(-r.top/(deck.offsetHeight-innerHeight)),f=p*wins.length;
- rail.classList.toggle("show",r.top<innerHeight*.5&&r.bottom>innerHeight*.5);
+function placeSnaps(){wins.forEach((w,i)=>w._snap.style.top=((i+1)/N*span())+"px")}
+let cur=0,target=0,raf=0;
+function read(){const r=deck.getBoundingClientRect();target=clamp(-r.top/span())*N;
+ rail.classList.toggle("show",r.top<innerHeight*.4&&r.bottom>innerHeight*.6);
+ pitch.style.transform=`rotateX(${64+clamp(scrollY/innerHeight)*20}deg)`;pitch.style.opacity=.5*(1-clamp(scrollY/innerHeight));
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cur+=(target-cur)*.18;if(Math.abs(target-cur)<.0015)cur=target;draw(cur);raf=cur===target?0:requestAnimationFrame(tick)}
+function draw(f){
  wins.forEach((w,i)=>{
-  const e=ease(clamp(f-i)),open=ease(clamp((f-i-.3)/.7)),back=clamp(f-i-1,0,3);
-  w.style.zIndex=i;
-  w.style.transform=`translate3d(0,${(1-e)*75}vh,${-back*200}px) rotateX(${(1-e)*58-back*4}deg) translateY(${-back*5}vh)`;
-  w.style.clipPath=`inset(0 0 calc((100% - 46px) * ${1-open}) 0 round 18px)`;
-  w.style.opacity=e<.02?0:clamp(1-(back-1.4));
-  w.style.filter=back>0?`brightness(${1-back*.25})`:"";
-  const v=w.querySelector("video");if(v){const on=open>.85&&back<.4;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()}
-  if(w.dataset.name==="About")w.style.setProperty("--grow",open>.8?1:0);
-  dots[i].classList.toggle("on",f>i&&f<=i+1.5||(i===wins.length-1&&f>i));
- });
-}
+  const e=ease(clamp((f-i)/.75)),open=ease(clamp((f-i-.25)/.6)),back=clamp(f-i-1,0,2.5);
+  w.style.zIndex=i;w.style.visibility=e<.01||back>2.4?"hidden":"visible";
+  w.style.transform=`translate3d(0,${(1-e)*70-back*5}vh,${-back*180}px) rotateX(${(1-e)*55-back*3}deg)`;
+  w.style.clipPath=open>.999?"none":`inset(0 0 calc((100% - 46px) * ${1-open}) 0 round 18px)`;
+  w.style.setProperty("--dim",(back*.32).toFixed(3));
+  const v=w.querySelector("video");if(v){const on=open>.8&&back<.35;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()}
+  if(w.dataset.name==="About")w.style.setProperty("--grow",open>.7?1:0);
+  dots[i].classList.toggle("on",Math.round(f)-1===i||(i===N-1&&f>N-.5));
+ })}
 if(still){deck.style.height="auto";deck.querySelector(".view").style.cssText="position:static;height:auto;display:grid;gap:24px;padding:24px 0";
  wins.forEach(w=>{w.style.cssText="position:relative;left:auto;top:auto;margin:0 auto";w.style.setProperty("--grow",1)})}
-else{addEventListener("scroll",()=>requestAnimationFrame(frame),{passive:true});addEventListener("resize",frame);frame()}
+else{placeSnaps();addEventListener("scroll",read,{passive:true});addEventListener("resize",()=>{placeSnaps();read()});read();cur=target;draw(cur)}
 
-/* 3D architecture: drag to rotate, hover to explain */
-(()=>{const iso=document.getElementById("iso"),st=document.getElementById("stackEl"),cap=document.getElementById("cap");let rz=-38,x0=null;
- iso.addEventListener("pointerdown",e=>{x0=e.clientX;iso.setPointerCapture(e.pointerId)});
- iso.addEventListener("pointermove",e=>{if(x0===null)return;rz+=(e.clientX-x0)*.5;x0=e.clientX;st.style.setProperty("--rz",rz+"deg")});
- iso.addEventListener("pointerup",()=>x0=null);
- st.querySelectorAll(".layer").forEach(l=>{const show=()=>{st.querySelectorAll(".layer").forEach(o=>o.classList.toggle("on",o===l));cap.textContent=l.dataset.d};
-  l.addEventListener("pointerenter",show);l.addEventListener("click",show)});
- if(!still){let t=0;const idle=()=>{if(x0===null){t+=.004;st.style.setProperty("--rz",(rz+Math.sin(t)*12)+"deg")}requestAnimationFrame(idle)};idle()}})();
+/* project data, from the repositories' code and READMEs */
+const CASES={
+sync:{title:"Syncademic",sub:"University exam scheduler. Team of 5, Bar-Ilan.",code:"https://github.com/ron-ladin/examSchedule",
+ intro:"Exam scheduling is an NP-hard constraint problem: dozens of programs with overlapping students, fixed exam windows, holidays, rooms and proctors. Syncademic generates conflict-free timetables, ranks them by what students care about, and assigns rooms and proctors. Every feature works in the PyQt6 app and in a headless CLI.",
+ stats:[["6","layers, Clean Architecture"],["971","tests (850 fast, 121 performance)"],["2","front ends: GUI and CLI"]],
+ story:["The hardest part was speed: producing that many valid timetables in a short time. The search space explodes fast, so every extra pass over the data shows.","It was also the first time I worked with Claude as a partner through the whole process. At one point the app got too slow, and we traced it to the same processing happening twice, in two different places. The cause wasn't a typo. It was a definition we hadn't written clearly and precisely enough."],
+ player:"sync",
+ layers:[
+  ["UI","PyQt6 desktop app","Config screen, paged calendar viewer, result ranking, shortlist, proctor report. It only talks to the controller.",["src/ui"]],
+  ["Controller","Thin desktop controller","The UI-facing entry point. No PyQt6 imports, so the same engine serves the GUI and the CLI.",["controller.py"]],
+  ["Engine","Orchestration and algorithms","Runs each exam period, generates schedules, assigns classrooms, and ranks results in worker processes so the UI never freezes.",["AppController","ScheduleGenerator","ClassroomAssigner","generation_workers"]],
+  ["Interfaces","Contracts","The engine depends on these abstractions, not on files or databases, which keeps it testable.",["IDataProvider","IConflictStrategy","IScheduleGenerator","IOutputExporter","IScheduleStore"]],
+  ["Adapters","Files, storage, export","Parsers for every input file, a content-hash cache, an SQLite schedule store, the text exporter and the exact conflict rule.",["readers/","FileDataProvider","SqliteScheduleStore","TextFileExporter"]],
+  ["Domain","Pure models and rules","Courses, exam periods, schedules, rooms and proctors, plus the threshold filter and the memoized sorting engine.",["Schedule","ExamPeriod","ThresholdFilter","SortingEngine"]]],
+ flowTitle:"What happens when you press Generate",
+ flow:[
+  ["Input files","programs, courses, periods","FileDataProvider parses programs, courses and exam periods, and caches parsed files by content hash."],
+  ["Conflict graph","built once","Two courses conflict when they share a program, year and semester and aren't both electives. The graph is built once, so the search checks a conflict in constant time."],
+  ["Backtracking","most constrained first","ScheduleGenerator places the exam with the fewest valid days first (MRV), so dead ends show up early and whole branches are pruned."],
+  ["Lazy results","one at a time","Complete schedules are yielded one by one. Memory stays linear in the number of courses, however many timetables exist."],
+  ["Filter and rank","five criteria","ThresholdFilter drops schedules that break limits. SortingEngine ranks by gaps, spread, daily load and elective clashes, with cached metrics."],
+  ["Rooms and proctors","Feature 4","ClassroomAssigner splits each exam across rooms by capacity, largest exam first, pruning impossible branches. Proctors per room are students divided by the ratio, rounded up."],
+  ["Output","calendar or file","The GUI pages through results in a calendar. The CLI writes schedules.txt and a proctor report."]],
+ cards:[
+  ["Why not sort everything?","The solution space can reach billions of timetables. Sorting needs them all in memory, so the app ranks only what the user has loaded, and loading is bounded by batch size and time."],
+  ["Why not external merge sort?","It helps when big data already exists. Here the schedules don't exist until generated, so generation cost, not disk I/O, is the bottleneck."],
+  ["Memoized metrics","Gap and collision metrics are cached on sorted tuples. A stress test ranks 10,000 schedules under all 120 priority orders, each in under a second."]],
+ mine:["Designed the overall architecture: six layers, with UML class and sequence diagrams for the interfaces between engine, controller, adapters and domain.","Implemented the core CSP backtracking solver and its most-constrained-first heuristic.","Drove the testing effort with pytest: edge cases, invalid inputs and end-to-end flows.","Worked through feature branches, pull requests and code reviews with four teammates."]},
+drive:{title:"Cloud File Manager",sub:"Google Drive-inspired system. Team of 2, Bar-Ilan.",code:"https://github.com/ron-ladin6/Advanced-Systems-Programming1",
+ intro:"A full file-storage system: register and log in, browse folders, upload images and text, view and edit, star, share with other users, move to trash and restore. Clients talk to a Node.js API, which keeps metadata in MongoDB and stores the file contents in a C++ server over TCP.",
+ stats:[["5","layers, from phone to disk"],["4","TCP commands: get, post, delete, search"],["1","docker compose up for the backend"]],
+ shots:[["drive-1.jpg","My Drive"],["drive-2.jpg","Actions on a file"],["drive-3.jpg","Sharing with another user"],["drive-4.jpg","Restore from trash"]],
+ layers:[
+  ["Clients","React web, React Native mobile","My Drive, Recent, Starred, Shared and Trash views, search, an image viewer and a text editor. The mobile app runs on Expo.",["client/","mobile/"]],
+  ["REST API","Node.js and Express, MVC","Routes, a JWT authentication middleware, an error handler, and controllers for users and files.",["routes/","authHeader.js","filesController.js"]],
+  ["MongoDB","Metadata","Users, file metadata, the folder tree and sharing permissions.",["models/user.js","models/fileMetaData.js"]],
+  ["TCP gateway","API to C++","Turns file operations into text commands, queues them and sends them to the C++ server over a socket.",["TcpFileStorageGateway","TcpClient"]],
+  ["C++ server","Multithreaded storage","A thread pool sized to the CPU's cores serves clients concurrently. A command factory runs get, post, delete and search, and files are RLE-compressed before they're written.",["ThreadPool","CommandFactory","FileStorage","RLECompressor"]]],
+ flowTitle:"What happens when you upload a file",
+ flow:[
+  ["Phone","POST /api/files","The mobile app sends the file with the user's JWT."],
+  ["Auth","middleware","The token is checked before any controller runs."],
+  ["Controller","files","Creates the file record in the folder and checks the user's permissions."],
+  ["MongoDB","metadata","Saves the name, owner, parent folder and sharing data."],
+  ["Gateway","post command","Queues a post command and sends it to the C++ server over TCP."],
+  ["Thread pool","worker thread","A free worker takes the client's task from the queue, guarded by a mutex and condition variable."],
+  ["Storage","RLE, then disk","PostCommand compresses the content with RLE and writes it. Reads and search decompress on the way out."]],
+ endpoints:[["POST","/users"],["POST","/tokens"],["GET","/files"],["POST","/files"],["GET","/files/:id"],["PATCH","/files/:id"],["DELETE","/files/:id"],["GET","/files/:id/download"],["GET","/files/shared"],["POST","/files/:id/permissions"],["GET","/search"],["GET","/health"]],
+ mine:["Designed the layered architecture.","Helped build the multithreaded C++ TCP server and its thread pool.","Built parts of the Node.js API: JWT authentication, file operations and sharing, wired to MongoDB and the C++ server.","Containerized the backend with Docker Compose and worked with my partner through branches, PRs and issues."]}};
+
+const PLAYERS={
+ baby:{title:"Baby Log",src:"baby.mp4",note:"Made-up data, timers fast-forwarded",ch:[[0,"Today screen"],[5,"Breastfeeding timer"],[25,"Sleep timer"],[37,"Weekly diary"],[45,"Health and growth"],[49,"Milestones"],[55,"Stats"]]},
+ fitlog:{title:"Fitness Log",src:"fitlog.mp4",note:"Made-up data",ch:[[0,"Home"],[3.5,"Workout from a template"],[8,"Runs"],[12,"Nutrition"],[15.5,"Stats"]]},
+ sync:{title:"Syncademic",src:"syncademic.mp4",note:"Sample data from the repository",ch:[[0,"1. Load the input files"],[6,"2. Choose study programmes"],[15,"3. Set the rules"],[28,"4. Rooms and proctors"],[35,"5. Generate"],[43,"6. Thousands of timetables"],[52,"7. Every exam period"],[58,"8. Room variants and proctor report"],[69,"9. Re-rank and shortlist"],[79,"10. Inspect the inputs"]]}};
+
+/* breakdown sheet */
+const cs=$("#case"),sheet=$("#sheet");let lastFocus=null;
+function openCase(k){const c=CASES[k];lastFocus=document.activeElement;
+ sheet.innerHTML=`<div class="shead"><b id="caseTitle">${c.title}</b><span class="soft">${c.sub}</span><button class="btn x" type="button" data-close>Close</button></div>
+ <div class="sin">
+ <div class="top2"><div><h2>${c.title}</h2><p class="soft intro2">${c.intro}</p>
+ <div class="stats">${c.stats.map(s=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join("")}</div>
+ <div class="row"><a class="btn" href="${c.code}" target="_blank" rel="noopener">View code on GitHub</a></div></div>
+ <div>${c.player?`<button class="play wide" data-player="${c.player}" aria-label="Play the demo full screen"><img src="syncademic.jpg" alt=""><span class="pill">Watch the full demo, step by step</span></button>`:`<div class="shots" style="margin:0">${c.shots.map(s=>`<figure><img src="${s[0]}" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>`}</div></div>
+ ${c.story?`<h3>The story</h3>${c.story.map(p=>`<p>${p}</p>`).join("")}`:""}
+ <h3>Architecture</h3><p class="soft">Drag the stack to rotate it. Pick a layer to see what lives there.</p>
+ <div class="arch"><div class="iso" data-iso><div class="stack" style="--gap:${c.layers.length>5?48:58}px">${c.layers.map((l,i)=>`<button class="layer" style="--i:${c.layers.length-1-i}" data-l="${i}"><span>${l[0]}</span></button>`).join("")}</div></div>
+ <div class="ldet" aria-live="polite"></div></div>
+ <h3>${c.flowTitle}</h3><p class="soft">Press play, or step through it yourself.</p>
+ <div class="row"><button class="btn fill" type="button" data-flowplay>Play the flow</button></div>
+ <div class="flow">${c.flow.map((f,i)=>`<button class="step" data-s="${i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}</div>
+ <p class="fdet soft" aria-live="polite">${c.flow[0][2]}</p>
+ ${c.cards?`<h3>Design decisions</h3><div class="cards">${c.cards.map(x=>`<div class="card"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>`:""}
+ ${c.endpoints?`<h3>REST API</h3><div class="eps">${c.endpoints.map(e=>`<div><em>${e[0]}</em>/api${e[1]}</div>`).join("")}</div>`:""}
+ <h3>My part</h3><div class="mine"><ul>${c.mine.map(m=>`<li>${m}</li>`).join("")}</ul></div>
+ <p class="note">${k==="sync"?"Architecture, numbers and decisions describe the team's system, taken from its README and design document.":"Screenshots come from the project's repository."}</p>
+ </div>`;
+ cs.classList.add("open");document.body.style.overflow="hidden";sheet.scrollTop=0;
+ const stackEl=sheet.querySelector(".stack"),layers=[...stackEl.querySelectorAll(".layer")],det=sheet.querySelector(".ldet");let li=0;
+ const pick=i=>{li=(i+c.layers.length)%c.layers.length;const l=c.layers[li];layers.forEach((b,j)=>{b.classList.toggle("on",j===li);b.setAttribute("aria-pressed",j===li)});stackEl.classList.add("focus");
+  det.innerHTML=`<small>Layer ${li+1} of ${c.layers.length}</small><h4>${l[0]}: ${l[1]}</h4><p class="soft">${l[2]}</p><div>${l[3].map(x=>`<code>${esc(x)}</code>`).join("")}</div><div class="lnav"><button class="btn" type="button" data-lp>Up</button><button class="btn" type="button" data-ln>Down</button></div>`};
+ layers.forEach((b,j)=>b.onclick=()=>pick(j));det.onclick=e=>{if(e.target.matches("[data-lp]"))pick(li-1);if(e.target.matches("[data-ln]"))pick(li+1)};pick(0);
+ const iso=sheet.querySelector("[data-iso]");let rz=-38,x0=null,moved=0;
+ iso.onpointerdown=e=>{if(e.target.closest(".layer"))return;x0=e.clientX;moved=0;iso.setPointerCapture(e.pointerId)};
+ iso.onpointermove=e=>{if(x0===null)return;rz+=(e.clientX-x0)*.5;moved+=Math.abs(e.clientX-x0);x0=e.clientX;stackEl.style.setProperty("--rz",rz+"deg")};
+ iso.onpointerup=()=>x0=null;
+ const steps=[...sheet.querySelectorAll(".step")],fd=sheet.querySelector(".fdet");let timer=0;
+ const step=i=>{steps.forEach((s,j)=>s.classList.toggle("on",j===i));fd.textContent=c.flow[i][2]};
+ steps.forEach((s,i)=>s.onclick=()=>{clearInterval(timer);step(i)});step(0);
+ sheet.querySelector("[data-flowplay]").onclick=e=>{clearInterval(timer);let i=0;step(0);e.target.textContent="Playing";
+  timer=setInterval(()=>{i++;if(i>=steps.length){clearInterval(timer);e.target.textContent="Play again";return}step(i)},still?1:2600)};
+ cs._stop=()=>clearInterval(timer);
+ sheet.querySelector("[data-close]").focus();
+}
+function closeCase(){cs._stop&&cs._stop();cs.classList.remove("open");document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+cs.addEventListener("click",e=>{if(e.target===cs||e.target.closest("[data-close]"))closeCase()});
+
+/* full-screen player with chapters */
+const pl=$("#player"),pv=$("#pv"),track=$("#track"),fill=$("#fill"),knob=$("#knob"),chaps=$("#chaps"),pplay=$("#pplay");let P=null,plFocus=null;
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+function openPlayer(k){P=PLAYERS[k];plFocus=document.activeElement;$("#ptitle").textContent=P.title;$("#pnote").textContent=P.note;
+ pv.src=P.src;pv.currentTime=0;pv.playbackRate=1;document.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("on",b.dataset.rate==="1"));
+ chaps.innerHTML=P.ch.map((c,i)=>`<button type="button" data-t="${c[0]}"><span>${fmt(c[0])}</span>${c[1]}</button>`).join("");
+ track.querySelectorAll(".tick").forEach(t=>t.remove());
+ pv.onloadedmetadata=()=>P.ch.forEach(c=>{if(!c[0])return;const t=document.createElement("i");t.className="tick";t.style.left=(c[0]/pv.duration*100)+"%";track.append(t)});
+ pl.classList.add("open");document.body.style.overflow="hidden";pv.play().catch(()=>{});$("#pclose").focus()}
+function closePlayer(){pv.pause();pl.classList.remove("open");if(!cs.classList.contains("open"))document.body.style.overflow="";plFocus&&plFocus.focus()}
+pv.ontimeupdate=()=>{const d=pv.duration||1,p=pv.currentTime/d*100;fill.style.width=p+"%";knob.style.left=p+"%";$("#ptime").textContent=`${fmt(pv.currentTime)} / ${fmt(d)}`;
+ let on=0;P&&P.ch.forEach((c,i)=>{if(pv.currentTime>=c[0]-.05)on=i});[...chaps.children].forEach((b,i)=>b.classList.toggle("on",i===on))};
+pv.onplay=()=>pplay.textContent="Pause";pv.onpause=()=>pplay.textContent="Play";
+const toggle=()=>pv.paused?pv.play():pv.pause();pplay.onclick=toggle;pv.onclick=toggle;
+chaps.onclick=e=>{const b=e.target.closest("[data-t]");if(b){pv.currentTime=+b.dataset.t;pv.play()}};
+document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{pv.playbackRate=+b.dataset.rate;document.querySelectorAll("[data-rate]").forEach(o=>o.classList.toggle("on",o===b))});
+const seek=e=>{const r=track.getBoundingClientRect();pv.currentTime=clamp((e.clientX-r.left)/r.width)*(pv.duration||0)};
+track.onpointerdown=e=>{track.setPointerCapture(e.pointerId);seek(e);track.onpointermove=seek};track.onpointerup=()=>track.onpointermove=null;
+$("#pclose").onclick=closePlayer;
+$("#pfs").onclick=()=>{const el=pl;try{(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{})}catch(e){}};
+
+document.addEventListener("click",e=>{const p=e.target.closest("[data-player]");if(p){e.preventDefault();openPlayer(p.dataset.player);return}
+ const c=e.target.closest("[data-case]");if(c){e.preventDefault();openCase(c.dataset.case)}});
+document.addEventListener("keydown",e=>{
+ if(pl.classList.contains("open")){if(e.key==="Escape")closePlayer();else if(e.key===" "&&!e.target.closest("button")){e.preventDefault();toggle()}
+  else if(e.key==="ArrowRight")pv.currentTime+=5;else if(e.key==="ArrowLeft")pv.currentTime-=5;return}
+ if(cs.classList.contains("open")&&e.key==="Escape")closeCase()});
 </script>
 </body>
 </html>
