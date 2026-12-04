@@ -37,9 +37,11 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 .top{min-height:88vh;display:grid;place-items:center;text-align:center;padding:110px 20px 40px;position:relative}
 .top h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.95}
 .top p{max-width:46ch;margin:22px auto 0;font-size:clamp(1.05rem,2vw,1.3rem)}
-.compass{width:84px;height:84px;margin:0 auto 26px;animation:spin 14s linear infinite}
+.compass{width:56px;height:56px;margin:0 auto 26px;animation:spin 14s linear infinite}
 .compass circle,.compass path{fill:none;stroke:var(--amber);stroke-width:1.5}.compass .n{fill:var(--amber);stroke:none}
 @keyframes spin{50%{transform:rotate(14deg)}}
+.hero-cta{margin-top:26px}
+@media(max-width:860px){.hero-cta{justify-content:center}}
 .go{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;color:var(--soft);font-size:14px;text-decoration:none}
 .go i{width:2px;height:34px;background:linear-gradient(var(--amber),transparent);animation:drip 1.8s infinite}
 @keyframes drip{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);opacity:0}}
@@ -50,7 +52,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 <path d="M880 300 C960 260 1060 300 1050 370 S930 450 870 400 S820 330 880 300Z"/><path d="M890 320 C950 295 1030 320 1025 368 S940 420 895 390 S850 340 890 320Z"/>
 <path d="M140 330 C220 300 300 340 290 400 S180 460 130 420 S80 360 140 330Z"/>
 </svg>
-<nav><b>Ron Ladin</b><div><a href="#route">The route</a><a href="#treasure">Contact</a></div></nav>
+<nav><b>Ron Ladin</b><div><a href="#route">The route</a><a href="#s5">Projects</a><a href="#treasure">Contact</a></div></nav>
 <div class="legend" aria-hidden="true"><span>Route so far</span><span class="bar2"><i id="prog"></i></span></div>
 
 <style>
@@ -80,7 +82,8 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 <svg class="compass" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><circle cx="42" cy="42" r="30" stroke-dasharray="2 5"/><path class="n" d="M42 10 L48 42 L42 38 L36 42Z"/><path d="M42 74 L48 42 L42 46 L36 42Z"/></svg>
 <h1>Ron Ladin</h1>
 <p class="soft">This is the route that brought me here: from a football pitch, through a degree, to the projects I built. The last stop on the map isn't reached yet.</p>
-<a class="go" href="#route">Follow the route<i></i></a>
+<div class="row hero-cta"><a class="btn fill" href="#s5">Skip to the projects</a><a class="btn" href="#treasure">Contact me</a></div>
+<a class="go" href="#route">Or follow the whole route<i></i></a>
 </div>
 <div class="mapwrap">
 <div class="map">
@@ -120,18 +123,18 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 .trail .ghost{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
 .trail .done{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
 .trail .next{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:14 14;opacity:.45}
-.stop{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:22px;max-width:780px;margin:0 0 110px;opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.stop{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;max-width:780px;margin:0 0 110px;opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .stop.right{margin-left:auto}
 .stop.in{opacity:1;transform:none}
-.pin{width:72px;height:72px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:500 1.6rem Fraunces,serif;color:var(--soft);position:relative;z-index:1;transition:border-color .5s,color .5s,box-shadow .5s}
-.stop.reached .pin{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 8px #f0b2641a,0 0 40px -6px #f0b26499}
+.pin{width:48px;height:48px;margin-top:4px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:600 1.05rem Manrope,sans-serif;color:var(--soft);position:relative;z-index:1;transition:border-color .5s,color .5s,box-shadow .5s}
+.stop.reached .pin{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 5px #f0b2641a,0 0 24px -6px #f0b26499}
 .kicker{color:var(--amber);font-size:14px;margin:6px 0 4px}
 .stop h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-bottom:14px}
 .stop p{max-width:62ch}.stop p+p{margin-top:12px}
 .panel{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,28px);margin-top:20px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.facts span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:14px;color:var(--soft)}.facts b{color:var(--ink)}
 @media(max-width:860px){.legend{display:none}}
-@media(max-width:760px){.stop,.stop.right{grid-template-columns:48px minmax(0,1fr);gap:14px;margin:0 0 80px}.pin{width:48px;height:48px;font-size:1.2rem}}
+@media(max-width:760px){.stop,.stop.right{grid-template-columns:34px minmax(0,1fr);gap:12px;margin:0 0 80px}.pin{width:34px;height:34px;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.stop{opacity:1;transform:none}}
 </style>
 <main id="route">
@@ -139,7 +142,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 <path class="ghost" id="ghost"/><path class="done" id="done" mask="url(#reveal)"/><path class="next" id="next"/></svg>
 
 <style>
-.pitch2{width:100%;max-width:420px;margin-top:20px;opacity:.85}
+.pitch2{width:100%;max-width:280px;margin-top:20px;opacity:.85}
 .pitch2 rect,.pitch2 line,.pitch2 circle{fill:none;stroke:var(--amber);stroke-width:2}
 .pitch2 .ball{fill:var(--ink);stroke:none}
 </style>
@@ -181,11 +184,11 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 <div><p class="kicker">Courses that shaped me</p>
 <h2>The grades that mattered</h2>
 <div class="panel grades">
-<div class="gr" style="--v:97"><span>Computer Structure</span><b>97</b><i></i></div>
+<div class="gr" style="--v:97"><span>Computer Structure</span><b>97</b><i></i><small>How a computer runs code: number representation, logic circuits, the CPU and its datapath, assembly, and memory and caches.</small></div>
 <div class="gr" style="--v:94"><span>Operating Systems</span><b>94</b><i></i><small>Linux internals, processes and threads, synchronization, signals, scheduling, memory management, Bash.</small></div>
-<div class="gr" style="--v:94"><span>Advanced Programming</span><b>94</b><i></i></div>
-<div class="gr" style="--v:89"><span>Object-Oriented Programming (Java)</span><b>89</b><i></i></div>
-<div class="gr" style="--v:87"><span>Foundations of Software Engineering</span><b>87</b><i></i></div>
+<div class="gr" style="--v:94"><span>Advanced Programming</span><b>94</b><i></i><small>The course where the Cloud File Manager was built, exercise by exercise: a multithreaded C++ TCP server, then a Node.js API with MongoDB, and web and mobile clients.</small></div>
+<div class="gr" style="--v:89"><span>Object-Oriented Programming (Java)</span><b>89</b><i></i><small>Classes, interfaces, inheritance and polymorphism in Java, and the design patterns that come with them.</small></div>
+<div class="gr" style="--v:87"><span>Foundations of Software Engineering</span><b>87</b><i></i><small>Requirements, UML design, testing, and building software as a team.</small></div>
 </div></div></section>
 
 <style>
@@ -198,6 +201,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 .play.phone{width:min(200px,100%);aspect-ratio:1/2;border:6px solid #0c090e;border-radius:26px;margin:0 auto}
 .play .pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#140f17e6;color:var(--ink);border:1px solid var(--amber);border-radius:30px;padding:7px 13px;font:700 13px Manrope,sans-serif;white-space:nowrap;transition:transform .25s,background .25s}
 .play:hover .pill,.play:focus-visible .pill{transform:translateX(-50%) translateY(-3px);background:var(--amber);color:var(--bg)}
+.glance{grid-column:1/-1;margin-top:4px}.glance .dgm{margin-top:6px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
 .duo>div{text-align:center}.duo h4{font:500 1.25rem Fraunces,serif;margin:12px 0 4px}.duo p{font-size:15px;color:var(--soft);margin:0 auto}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13px;color:var(--soft)}.stats b{color:var(--ink)}
@@ -214,6 +218,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 <div class="stats"><span><b>6</b> layers</span><span><b>971</b> tests</span><span>Python, PyQt6</span></div>
 <div class="row"><button class="btn fill" data-case="sync">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">Code</a></div></div>
 <button class="play wide" data-player="sync" aria-label="Play the full Syncademic demo"><img src="syncademic.jpg" alt="Syncademic showing a full exam timetable"><span class="pill">Watch the full demo, step by step</span></button>
+<div class="glance"><p class="kicker">How it works, at a glance</p><div data-glance="syncFlow"></div></div>
 </div>
 <div class="proj">
 <div><h3>Cloud File Manager</h3>
@@ -221,6 +226,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 <div class="stats"><span><b>5</b> layers</span><span>C++, Node.js, React Native</span><span>Docker</span></div>
 <div class="row"><button class="btn fill" data-case="drive">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">Code</a></div></div>
 <button class="play phone" data-case="drive" aria-label="Open the Cloud File Manager breakdown"><img src="drive-1.jpg" alt="My Drive screen of the mobile app"><span class="pill">Open the breakdown</span></button>
+<div class="glance"><p class="kicker">How it works, at a glance</p><div data-glance="drive"></div></div>
 </div>
 <div class="proj" style="display:block">
 <h3>Built with AI, for real people</h3>
@@ -241,7 +247,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 
 <style>
 #treasure{margin-bottom:40px}
-#treasure .pin{border-style:dashed;font-size:2rem}
+#treasure .pin{border-style:dashed;font-size:1rem}
 #treasure.reached .pin{border-style:dashed}
 .xmark{font-family:Fraunces,serif}
 .chest{border:1px dashed var(--amber);background:transparent}
@@ -340,20 +346,23 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 .sin>p,.sin .intro2{max-width:68ch}.sin>p+p{margin-top:12px}
 .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
 .arch{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:18px}
-.iso{height:520px;display:grid;place-items:end center;padding-bottom:90px;perspective:1000px;cursor:grab;touch-action:pan-y;user-select:none}
-.iso:active{cursor:grabbing}
-.stack{position:relative;width:250px;height:150px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz,-38deg))}
-.layer{all:unset;box-sizing:border-box;position:absolute;inset:0;border-radius:14px;border:1px solid var(--amber);background:#2a2131;display:grid;place-items:center;font:700 14px Manrope,sans-serif;color:var(--ink);cursor:pointer;transform:translateZ(calc(var(--i) * var(--gap,56px)));transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s;box-shadow:0 0 30px -12px #f0b26488}
-.layer.on{background:var(--amber);color:var(--bg);transform:translateZ(calc(var(--i) * var(--gap,56px) + 26px))}
-.stack.focus .layer:not(.on){opacity:.45}
-.layer span{transform:rotateZ(calc(var(--rz,-38deg) * -1));text-align:center;padding:0 10px}
-.ldet{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:260px}
-.ldet small{color:var(--amber);font-size:14px}.ldet h4{font:300 1.7rem Fraunces,serif;margin:4px 0 10px}
-.ldet code{display:inline-block;margin:10px 6px 0 0;font-size:13px;color:var(--amber);background:#140f17;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
-.lnav{display:flex;gap:8px;margin-top:16px}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative}
+.dgm{overflow-x:auto;margin-top:16px}.dgm svg{display:block;width:100%;min-width:680px;height:auto;color:var(--soft)}
+.dgm.small svg{min-width:0}
+.dgm .grp rect{fill:#ffffff05;stroke:var(--line);stroke-dasharray:5 5}.dgm .grp text{fill:var(--soft);font:600 12px Manrope,sans-serif}
+.dgm .edge line{stroke:currentColor;stroke-width:1.6}.dgm .edge.impl line{stroke-dasharray:5 4}.dgm .edge text{fill:var(--soft);font:600 11px Manrope,sans-serif}
+.dgm .edge.lit{color:var(--amber)}.dgm .edge.lit line{stroke-width:2.6}
+.dgm .node rect{fill:var(--raise);stroke:#5a4a63;stroke-width:1.4;transition:fill .3s,stroke .3s}
+.dgm .node .t{fill:var(--ink);font:700 14px Manrope,sans-serif;text-anchor:middle}
+.dgm .node .s{color:var(--soft);font:12px/1.3 Manrope,sans-serif;text-align:center}
+.dgm .node[role=button]{cursor:pointer;outline:none}.dgm .node[role=button]:hover rect,.dgm .node:focus-visible rect{stroke:var(--amber)}
+.dgm .node.on rect{stroke:var(--amber);stroke-width:2.4}
+.dgm .node.lit rect{fill:#3a2a22;stroke:var(--amber);stroke-width:2.2}
+.dgm .dot{fill:var(--amber);filter:drop-shadow(0 0 6px var(--amber));transition:cx .6s cubic-bezier(.3,.8,.3,1),cy .6s cubic-bezier(.3,.8,.3,1)}
+@media(max-width:760px){.dgm::after{content:"Swipe to see the whole diagram";display:block;font-size:13px;color:var(--soft);margin-top:6px}}
+.ldet{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;max-width:72ch}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
 .step{all:unset;cursor:pointer;flex:1 1 140px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;transition:border-color .3s,transform .3s,background .3s}
-.step b{display:block;font-size:15px;margin-bottom:2px}.step span{color:var(--soft)}
+.step b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--amber);color:var(--amber);font-size:13px;margin-bottom:6px}.step span{display:block}.step span{color:var(--soft)}
 .step.on{border-color:var(--amber);transform:translateY(-4px);background:#2c2229}
 .fdet{margin-top:14px;min-height:3.4em;max-width:72ch}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
@@ -376,7 +385,7 @@ nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:non
 .ptop{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--soft)}.ptop b{color:var(--ink);font:500 1.15rem Fraunces,serif}.ptop .x{margin-left:auto}
 .pmain{flex:1;min-height:0;display:grid;grid-template-columns:1fr 260px;gap:18px;padding:0 18px}
 .pvid{min-height:0;display:grid;place-items:center;position:relative}
-.pvid video{max-width:100%;max-height:100%;border-radius:12px;background:#000;cursor:pointer}
+.pvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:12px;background:#07050a;cursor:pointer}
 .chaps{overflow:auto;display:flex;flex-direction:column;gap:6px}
 .chaps button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;display:flex;gap:10px}
 .chaps button span{color:var(--soft);min-width:38px}.chaps button.on{border-color:var(--amber);background:#2a2131}
@@ -440,52 +449,82 @@ stops.forEach(s=>s.addEventListener("transitionend",e=>{if(e.target===s)layout()
 new ResizeObserver(layout).observe(route);
 
 /* project data, from the repositories' code and READMEs */
+/* diagrams: boxes and arrows drawn from data, so they stay readable and clickable */
+const DIAG={
+ syncFlow:{vb:"0 0 920 200",groups:[["eng",196,8,520,184,"The Syncademic engine"]],
+  nodes:[
+   ["in",10,52,160,96,"Input files","Courses, programmes, exam periods, rules, rooms"],
+   ["graph",214,62,112,96,"Conflict graph","Who can't sit on the same day"],
+   ["search",338,62,112,96,"Backtracking","Hardest exam first"],
+   ["filter",462,62,112,96,"Rules","Drop what breaks a limit"],
+   ["rank",586,62,116,96,"Rank + rooms","Best first, then rooms"],
+   ["out",746,52,164,96,"Timetables","Thousands of conflict-free options"]],
+  edges:[["in","graph"],["graph","search"],["search","filter"],["filter","rank"],["rank","out"]]},
+ syncArch:{vb:"0 0 780 490",groups:[["ports",8,176,764,100,"Ports: the interfaces the engine depends on"],["adapters",8,292,764,100,"Adapters: the code that plugs into each port"]],
+  nodes:[
+   ["ui",14,14,120,56,"Desktop UI","PyQt6"],["cli",14,90,120,56,"CLI","main.py"],
+   ["dc",186,52,170,56,"DesktopController","No PyQt6 inside"],
+   ["eng",410,30,250,100,"AppController + engine","Runs each exam period in a worker process"],
+   ["p1",14,192,146,44,"IDataProvider",""],["p2",166,192,146,44,"IConflictStrategy",""],["p3",318,192,146,44,"IScheduleGenerator",""],["p4",470,192,146,44,"IOutputExporter",""],["p5",622,192,146,44,"IScheduleStore",""],
+   ["a1",14,308,146,44,"FileDataProvider",""],["a2",166,308,146,44,"ExactConflictStrategy",""],["a3",318,308,146,44,"ScheduleGenerator",""],["a4",470,308,146,44,"TextFileExporter",""],["a5",622,308,146,44,"SqliteScheduleStore",""],
+   ["dom",8,412,764,64,"Domain","Course, ExamPeriod, Schedule, Settings, ThresholdFilter, SortingEngine"]],
+  edges:[["ui","dc"],["cli","dc"],["dc","eng"],["eng","p1"],["eng","p2"],["eng","p3"],["eng","p4"],["eng","p5"],
+   ["a1","p1","impl"],["a2","p2","impl"],["a3","p3","impl"],["a4","p4","impl"],["a5","p5","impl"]]},
+ drive:{vb:"0 0 780 420",groups:[["dock",172,6,600,406,"docker compose"],["api",188,34,250,206,"Node.js + Express API"],["cpp",188,276,568,124,"C++ TCP server"]],
+  nodes:[
+   ["phone",8,60,138,62,"Mobile app","React Native, Expo"],["web",8,150,138,62,"Web app","React"],
+   ["routes",204,66,218,44,"Routes + JWT auth","/api/files, /api/users"],
+   ["ctrl",204,120,218,44,"Controllers","files, users"],
+   ["svc",204,174,218,52,"LogicCommandsService","Permissions, inherited from folders"],
+   ["mongo",484,34,150,74,"MongoDB","Users, metadata, permissions"],
+   ["gw",484,150,150,70,"TCP gateway","Queues text commands"],
+   ["srv",204,312,118,72,"TcpServer","Accepts clients"],
+   ["pool",340,312,128,72,"ThreadPool","One worker per CPU core"],
+   ["cmd",486,312,122,72,"CommandFactory","get, post, delete, search"],
+   ["store",626,312,120,72,"FileStorage","RLE-compressed files"]],
+  edges:[["phone","routes","","HTTPS"],["web","routes"],["routes","ctrl"],["ctrl","svc"],["svc","mongo"],["svc","gw"],["gw","srv","","TCP"],["srv","pool"],["pool","cmd"],["cmd","store"]]}};
+const DETAIL={
+ syncArch:{ui:"The PyQt6 app: file loading, rules, a paged calendar of results, shortlist and proctor report. It only talks to the controller.",cli:"A headless command line with the same features, for batch runs and tests.",dc:"The UI-facing controller. It has no PyQt6 imports, so the same engine serves the GUI and the CLI.",eng:"AppController runs each exam period, often in its own worker process, calling the generator, the rules filter and the room assigner.",
+  p1:"How input data reaches the engine.",p2:"Decides when two courses clash.",p3:"Produces schedules one at a time.",p4:"Writes results out.",p5:"Keeps generated schedules for paging.",
+  a1:"Parses programmes, courses and exam periods, with a content-hash cache.",a2:"Two courses clash when they share a programme, year and semester and aren't both electives.",a3:"The backtracking search with the most-constrained-exam-first heuristic. Yields schedules lazily.",a4:"Writes schedules.txt and the proctor report.",a5:"An SQLite store, so the app can page through results without keeping them all in memory.",
+  dom:"Pure models and rules with no I/O: courses, periods, schedules, settings, the threshold filter and the memoized sorting engine."},
+ syncFlow:{in:"Courses with their programmes and student counts, exam periods with holidays, the rules, and optionally rooms, time slots and the proctor ratio.",graph:"Built once. Two courses are connected when the same students would sit both.",search:"Places the exam with the fewest valid days first, so dead ends show up early and whole branches are cut.",filter:"Drops schedules that break a limit, like fewer than 2 days between mandatory exams.",rank:"Sorts by gaps, spread and daily load, then splits each exam across rooms by capacity and counts proctors.",out:"Every option is conflict-free. The GUI pages through them; the CLI writes them to a file."},
+ drive:{phone:"React Native app on Expo: My Drive, Recent, Starred, Shared and Trash, search, an image viewer and a text editor.",web:"The same features in React for the browser.",routes:"Express routes. A middleware checks the JWT before any controller runs.",ctrl:"Thin controllers for files and users.",svc:"The business logic. A user can open a file if they own it, were given access, or have access to a parent folder.",mongo:"Users, file metadata, the folder tree and sharing permissions.",gw:"Turns file operations into text commands and sends them to the C++ server one at a time.",srv:"Listens on a port and hands each client to the pool.",pool:"Worker threads take client tasks from a queue guarded by a mutex and a condition variable.",cmd:"Picks the right command object for each request: get, post, delete or search.",store:"Compresses content with RLE before writing it, and decompresses on read and search."}};
+function drawDiagram(key,opts={}){
+ const d=DIAG[key],N=Object.fromEntries(d.nodes.map(n=>[n[0],n]));
+ const c=n=>[n[1]+n[3]/2,n[2]+n[4]/2];
+ const anchor=(a,b)=>{const[ax,ay]=c(a),[bx,by]=c(b),dx=bx-ax,dy=by-ay;
+  if(Math.abs(dx)/(a[3]+b[3])>Math.abs(dy)/(a[4]+b[4]))return[[ax+Math.sign(dx)*a[3]/2,ay],[bx-Math.sign(dx)*b[3]/2,by]];
+  return[[ax,ay+Math.sign(dy)*a[4]/2],[bx,by-Math.sign(dy)*b[4]/2]]};
+ const g=d.groups.map(x=>`<g class="grp"><rect x="${x[1]}" y="${x[2]}" width="${x[3]}" height="${x[4]}" rx="14"/><text x="${x[1]+14}" y="${x[0]==="eng"||x[0]==="dock"||x[0]==="api"||x[0]==="cpp"?x[2]+20:x[2]+x[4]-10}">${x[5]}</text></g>`).join("");
+ const e=d.edges.map(([f,t,k,l])=>{const[p,q]=anchor(N[f],N[t]);return`<g class="edge ${k||""}" data-e="${f}-${t}"><line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" marker-end="url(#${k==="impl"?"tri":"arr"}-${key})"/>${l?`<text x="${(p[0]+q[0])/2+6}" y="${(p[1]+q[1])/2-6}">${l}</text>`:""}</g>`}).join("");
+ const n=d.nodes.map(([id,x,y,w,h,t,s])=>`<g class="node" data-n="${id}" tabindex="${opts.click?0:-1}" role="${opts.click?"button":"presentation"}" aria-label="${t}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x+w/2}" y="${y+(s?h/2-4:h/2+5)}" class="t"${t.length>17?' style="font-size:12.5px"':""}>${t}</text>${s?`<foreignObject x="${x+6}" y="${y+h/2+2}" width="${w-12}" height="${h/2}"><div class="s">${s}</div></foreignObject>`:""}</g>`).join("");
+ return`<div class="dgm ${opts.small?"small":""}"><svg viewBox="${d.vb}" data-d="${key}"><defs><marker id="arr-${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker><marker id="tri-${key}" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L11 6 L1 11z" fill="#140f17" stroke="currentColor" stroke-width="1.4"/></marker></defs>${g}${e}${n}<circle class="dot" r="7" cx="-20" cy="-20"/></svg></div>`}
+function wireDiagram(root,key,onPick){
+ root.querySelectorAll(".node").forEach(el=>{const pick=()=>{root.querySelectorAll(".node").forEach(o=>o.classList.toggle("on",o===el));onPick(el.dataset.n)};el.addEventListener("click",pick);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})})}
+function lightPath(svg,ids){svg.querySelectorAll(".node").forEach(n=>n.classList.toggle("lit",ids.includes(n.dataset.n)));
+ svg.querySelectorAll(".edge").forEach(e=>{const[f,t]=e.dataset.e.split("-");e.classList.toggle("lit",ids.includes(f)&&ids.includes(t))});
+ const last=svg.querySelector(`.node[data-n="${ids[ids.length-1]}"] rect`),dot=svg.querySelector(".dot");
+ if(last){dot.setAttribute("cx",+last.getAttribute("x")+ +last.getAttribute("width")-4);dot.setAttribute("cy",+last.getAttribute("y")+4)}}
+
 const CASES={
 sync:{title:"Syncademic",sub:"University exam scheduler. Team of 5, Bar-Ilan.",code:"https://github.com/ron-ladin/examSchedule",
- intro:"Exam scheduling is an NP-hard constraint problem: dozens of programs with overlapping students, fixed exam windows, holidays, rooms and proctors. Syncademic generates conflict-free timetables, ranks them by what students care about, and assigns rooms and proctors. Every feature works in the PyQt6 app and in a headless CLI.",
+ intro:"Exam scheduling is a hard constraint problem: dozens of programmes with overlapping students, fixed exam windows, holidays, rooms and proctors. Syncademic generates conflict-free timetables, ranks them, and assigns rooms and proctors, in a desktop app and in a command line.",
  stats:[["6","layers, Clean Architecture"],["971","tests (850 fast, 121 performance)"],["2","front ends: GUI and CLI"]],
  story:["The hardest part was speed: producing that many valid timetables in a short time. The search space explodes fast, so every extra pass over the data shows.","It was also the first time I worked with Claude as a partner through the whole process. At one point the app got too slow, and we traced it to the same processing happening twice, in two different places. The cause wasn't a typo. It was a definition we hadn't written clearly and precisely enough."],
- player:"sync",
- layers:[
-  ["UI","PyQt6 desktop app","Config screen, paged calendar viewer, result ranking, shortlist, proctor report. It only talks to the controller.",["src/ui"]],
-  ["Controller","Thin desktop controller","The UI-facing entry point. No PyQt6 imports, so the same engine serves the GUI and the CLI.",["controller.py"]],
-  ["Engine","Orchestration and algorithms","Runs each exam period, generates schedules, assigns classrooms, and ranks results in worker processes so the UI never freezes.",["AppController","ScheduleGenerator","ClassroomAssigner","generation_workers"]],
-  ["Interfaces","Contracts","The engine depends on these abstractions, not on files or databases, which keeps it testable.",["IDataProvider","IConflictStrategy","IScheduleGenerator","IOutputExporter","IScheduleStore"]],
-  ["Adapters","Files, storage, export","Parsers for every input file, a content-hash cache, an SQLite schedule store, the text exporter and the exact conflict rule.",["readers/","FileDataProvider","SqliteScheduleStore","TextFileExporter"]],
-  ["Domain","Pure models and rules","Courses, exam periods, schedules, rooms and proctors, plus the threshold filter and the memoized sorting engine.",["Schedule","ExamPeriod","ThresholdFilter","SortingEngine"]]],
- flowTitle:"What happens when you press Generate",
- flow:[
-  ["Input files","programs, courses, periods","FileDataProvider parses programs, courses and exam periods, and caches parsed files by content hash."],
-  ["Conflict graph","built once","Two courses conflict when they share a program, year and semester and aren't both electives. The graph is built once, so the search checks a conflict in constant time."],
-  ["Backtracking","most constrained first","ScheduleGenerator places the exam with the fewest valid days first (MRV), so dead ends show up early and whole branches are pruned."],
-  ["Lazy results","one at a time","Complete schedules are yielded one by one. Memory stays linear in the number of courses, however many timetables exist."],
-  ["Filter and rank","five criteria","ThresholdFilter drops schedules that break limits. SortingEngine ranks by gaps, spread, daily load and elective clashes, with cached metrics."],
-  ["Rooms and proctors","Feature 4","ClassroomAssigner splits each exam across rooms by capacity, largest exam first, pruning impossible branches. Proctors per room are students divided by the ratio, rounded up."],
-  ["Output","calendar or file","The GUI pages through results in a calendar. The CLI writes schedules.txt and a proctor report."]],
- cards:[
-  ["Why not sort everything?","The solution space can reach billions of timetables. Sorting needs them all in memory, so the app ranks only what the user has loaded, and loading is bounded by batch size and time."],
-  ["Why not external merge sort?","It helps when big data already exists. Here the schedules don't exist until generated, so generation cost, not disk I/O, is the bottleneck."],
-  ["Memoized metrics","Gap and collision metrics are cached on sorted tuples. A stress test ranks 10,000 schedules under all 120 priority orders, each in under a second."]],
+ player:"sync",glance:"syncFlow",arch:"syncArch",
+ archNote:"Ports and Adapters: the engine depends only on interfaces. Solid arrows mean \"uses\", hollow arrows mean \"implements\". Click any box.",
+ flowTitle:"Follow one run, from files to timetables",flowDiagram:"syncFlow",
+ flow:[["in","Input files are parsed and cached."],["in,graph","A conflict graph is built once: which exams share students."],["graph,search","The backtracking search places the most constrained exam first."],["search,filter","Each complete schedule is checked against the rules."],["filter,rank","The survivors are ranked, then rooms and proctors are assigned."],["rank,out","Thousands of conflict-free timetables, ready to page through."]],
+ cards:[["Why not sort everything?","The solution space can reach billions of timetables. Sorting needs them all in memory, so the app ranks only what the user has loaded, and loading is bounded by batch size and time."],["Why not external merge sort?","It helps when big data already exists. Here the schedules don't exist until generated, so generation cost, not disk I/O, is the bottleneck."],["Memoized metrics","Gap and collision metrics are cached on sorted tuples. A stress test ranks 10,000 schedules under all 120 priority orders, each in under a second."]],
  mine:["Designed the overall architecture: six layers, with UML class and sequence diagrams for the interfaces between engine, controller, adapters and domain.","Implemented the core CSP backtracking solver and its most-constrained-first heuristic.","Drove the testing effort with pytest: edge cases, invalid inputs and end-to-end flows.","Worked through feature branches, pull requests and code reviews with four teammates."]},
 drive:{title:"Cloud File Manager",sub:"Google Drive-inspired system. Team of 2, Bar-Ilan.",code:"https://github.com/ron-ladin6/Advanced-Systems-Programming1",
  intro:"A full file-storage system: register and log in, browse folders, upload images and text, view and edit, star, share with other users, move to trash and restore. Clients talk to a Node.js API, which keeps metadata in MongoDB and stores the file contents in a C++ server over TCP.",
- stats:[["5","layers, from phone to disk"],["4","TCP commands: get, post, delete, search"],["1","docker compose up for the backend"]],
+ stats:[["3","services in Docker: API, MongoDB, C++"],["4","TCP commands: get, post, delete, search"],["2","clients: mobile and web"]],
  shots:[["drive-1.jpg","My Drive"],["drive-2.jpg","Actions on a file"],["drive-3.jpg","Sharing with another user"],["drive-4.jpg","Restore from trash"]],
- layers:[
-  ["Clients","React web, React Native mobile","My Drive, Recent, Starred, Shared and Trash views, search, an image viewer and a text editor. The mobile app runs on Expo.",["client/","mobile/"]],
-  ["REST API","Node.js and Express, MVC","Routes, a JWT authentication middleware, an error handler, and controllers for users and files.",["routes/","authHeader.js","filesController.js"]],
-  ["MongoDB","Metadata","Users, file metadata, the folder tree and sharing permissions.",["models/user.js","models/fileMetaData.js"]],
-  ["TCP gateway","API to C++","Turns file operations into text commands, queues them and sends them to the C++ server over a socket.",["TcpFileStorageGateway","TcpClient"]],
-  ["C++ server","Multithreaded storage","A thread pool sized to the CPU's cores serves clients concurrently. A command factory runs get, post, delete and search, and files are RLE-compressed before they're written.",["ThreadPool","CommandFactory","FileStorage","RLECompressor"]]],
- flowTitle:"What happens when you upload a file",
- flow:[
-  ["Phone","POST /api/files","The mobile app sends the file with the user's JWT."],
-  ["Auth","middleware","The token is checked before any controller runs."],
-  ["Controller","files","Creates the file record in the folder and checks the user's permissions."],
-  ["MongoDB","metadata","Saves the name, owner, parent folder and sharing data."],
-  ["Gateway","post command","Queues a post command and sends it to the C++ server over TCP."],
-  ["Thread pool","worker thread","A free worker takes the client's task from the queue, guarded by a mutex and condition variable."],
-  ["Storage","RLE, then disk","PostCommand compresses the content with RLE and writes it. Reads and search decompress on the way out."]],
+ glance:"drive",arch:null,archNote:"Click any box to see what it does.",
+ flowTitle:"Follow one upload, from the phone to the disk",flowDiagram:"drive",
+ flow:[["phone","The app sends the file with the user's JWT."],["phone,routes","The auth middleware checks the token."],["routes,ctrl,svc","The files controller hands the request to the service, which checks permissions."],["svc,mongo","The file's metadata is saved in MongoDB."],["svc,gw","The gateway queues a post command for the C++ server."],["gw,srv,pool","The server hands the client to a free worker thread."],["pool,cmd,store","PostCommand compresses the content with RLE and writes it to disk."]],
  endpoints:[["POST","/users"],["POST","/tokens"],["GET","/files"],["POST","/files"],["GET","/files/:id"],["PATCH","/files/:id"],["DELETE","/files/:id"],["GET","/files/:id/download"],["GET","/files/shared"],["POST","/files/:id/permissions"],["GET","/search"],["GET","/health"]],
  mine:["Designed the layered architecture.","Helped build the multithreaded C++ TCP server and its thread pool.","Built parts of the Node.js API: JWT authentication, file operations and sharing, wired to MongoDB and the C++ server.","Containerized the backend with Docker Compose and worked with my partner through branches, PRs and issues."]}};
 
@@ -494,6 +533,7 @@ const PLAYERS={
  fitlog:{title:"Fitness Log",src:"fitlog.mp4",note:"Made-up data",ch:[[0,"Home"],[3.5,"Workout from a template"],[8,"Runs"],[12,"Nutrition"],[15.5,"Stats"]]},
  sync:{title:"Syncademic",src:"syncademic.mp4",note:"Sample data, with extra demo courses",ch:[[0,"1. Load the input files"],[8.6,"2. Choose study programmes"],[20.8,"3. Set the rules"],[41.1,"4. Rooms and proctors"],[52.8,"5. Generate"],[62.9,"6. Thousands of timetables"],[81.1,"7. Every exam period"],[89.9,"8. Proctor report"],[99.2,"9. Shortlist"],[110.4,"10. Inspect the inputs"]]}};
 
+document.querySelectorAll("[data-glance]").forEach(el=>{el.innerHTML=drawDiagram(el.dataset.glance);el.querySelector("svg").addEventListener("click",()=>openCase(el.dataset.glance==="drive"?"drive":"sync"));el.style.cursor="pointer"});
 /* breakdown sheet */
 const cs=$("#case"),sheet=$("#sheet");let lastFocus=null;
 function openCase(k){const c=CASES[k];lastFocus=document.activeElement;
@@ -503,33 +543,27 @@ function openCase(k){const c=CASES[k];lastFocus=document.activeElement;
  <div class="stats">${c.stats.map(s=>`<span><b>${s[0]}</b> ${s[1]}</span>`).join("")}</div>
  <div class="row"><a class="btn" href="${c.code}" target="_blank" rel="noopener">View code on GitHub</a></div></div>
  <div>${c.player?`<button class="play wide" data-player="${c.player}" aria-label="Play the demo full screen"><img src="syncademic.jpg" alt=""><span class="pill">Watch the full demo, step by step</span></button>`:`<div class="shots" style="margin:0">${c.shots.map(s=>`<figure><img src="${s[0]}" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>`}</div></div>
+ <h3>${c.flowTitle}</h3><p class="soft">Press play, or click a step. The highlighted boxes show where it happens.</p>
+ <div class="row"><button class="btn fill" type="button" data-flowplay>Play</button></div>
+ <div class="flowbox">${drawDiagram(c.flowDiagram,{click:!c.arch})}</div>
+ <div class="flow">${c.flow.map((f,i)=>`<button class="step" data-s="${i}"><b>${i+1}</b><span>${f[1]}</span></button>`).join("")}</div>
+ ${!c.arch?`<div class="ldet soft" data-det>${c.archNote}</div>`:""}
+ ${c.arch?`<h3>Architecture</h3><p class="soft">${c.archNote}</p><div class="archbox">${drawDiagram(c.arch,{click:true})}</div><div class="ldet soft" data-det>Click a box to see what it does.</div>`:""}
  ${c.story?`<h3>The story</h3>${c.story.map(p=>`<p>${p}</p>`).join("")}`:""}
- <h3>Architecture</h3><p class="soft">Drag the stack to rotate it. Pick a layer to see what lives there.</p>
- <div class="arch"><div class="iso" data-iso><div class="stack" style="--gap:${c.layers.length>5?48:58}px">${c.layers.map((l,i)=>`<button class="layer" style="--i:${c.layers.length-1-i}" data-l="${i}"><span>${l[0]}</span></button>`).join("")}</div></div>
- <div class="ldet" aria-live="polite"></div></div>
- <h3>${c.flowTitle}</h3><p class="soft">Press play, or step through it yourself.</p>
- <div class="row"><button class="btn fill" type="button" data-flowplay>Play the flow</button></div>
- <div class="flow">${c.flow.map((f,i)=>`<button class="step" data-s="${i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}</div>
- <p class="fdet soft" aria-live="polite">${c.flow[0][2]}</p>
  ${c.cards?`<h3>Design decisions</h3><div class="cards">${c.cards.map(x=>`<div class="card"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div>`:""}
  ${c.endpoints?`<h3>REST API</h3><div class="eps">${c.endpoints.map(e=>`<div><em>${e[0]}</em>/api${e[1]}</div>`).join("")}</div>`:""}
  <h3>My part</h3><div class="mine"><ul>${c.mine.map(m=>`<li>${m}</li>`).join("")}</ul></div>
- <p class="note">${k==="sync"?"Architecture, numbers and decisions describe the team's system, taken from its README and design document.":"Screenshots come from the project's repository."}</p>
+ <p class="note">${k==="sync"?"Architecture, numbers and decisions describe the team's system, taken from its README, design document and code.":"Diagram and screenshots are based on the project's code and wiki."}</p>
  </div>`;
  cs.classList.add("open");document.body.style.overflow="hidden";sheet.scrollTop=0;
- const stackEl=sheet.querySelector(".stack"),layers=[...stackEl.querySelectorAll(".layer")],det=sheet.querySelector(".ldet");let li=0;
- const pick=i=>{li=(i+c.layers.length)%c.layers.length;const l=c.layers[li];layers.forEach((b,j)=>{b.classList.toggle("on",j===li);b.setAttribute("aria-pressed",j===li)});stackEl.classList.add("focus");
-  det.innerHTML=`<small>Layer ${li+1} of ${c.layers.length}</small><h4>${l[0]}: ${l[1]}</h4><p class="soft">${l[2]}</p><div>${l[3].map(x=>`<code>${esc(x)}</code>`).join("")}</div><div class="lnav"><button class="btn" type="button" data-lp>Up</button><button class="btn" type="button" data-ln>Down</button></div>`};
- layers.forEach((b,j)=>b.onclick=()=>pick(j));det.onclick=e=>{if(e.target.matches("[data-lp]"))pick(li-1);if(e.target.matches("[data-ln]"))pick(li+1)};pick(0);
- const iso=sheet.querySelector("[data-iso]");let rz=-38,x0=null,moved=0;
- iso.onpointerdown=e=>{if(e.target.closest(".layer"))return;x0=e.clientX;moved=0;iso.setPointerCapture(e.pointerId)};
- iso.onpointermove=e=>{if(x0===null)return;rz+=(e.clientX-x0)*.5;moved+=Math.abs(e.clientX-x0);x0=e.clientX;stackEl.style.setProperty("--rz",rz+"deg")};
- iso.onpointerup=()=>x0=null;
- const steps=[...sheet.querySelectorAll(".step")],fd=sheet.querySelector(".fdet");let timer=0;
- const step=i=>{steps.forEach((s,j)=>s.classList.toggle("on",j===i));fd.textContent=c.flow[i][2]};
+ const det=sheet.querySelector("[data-det]"),dkey=c.arch||c.flowDiagram;
+ const archRoot=sheet.querySelector(c.arch?".archbox":".flowbox");
+ wireDiagram(archRoot,dkey,id=>{const n=DIAG[dkey].nodes.find(x=>x[0]===id);det.innerHTML=`<b>${n[5]}</b><br>${DETAIL[dkey][id]}`;det.classList.remove("soft")});
+ const fsvg=sheet.querySelector(".flowbox svg"),steps=[...sheet.querySelectorAll(".step")];let timer=0;
+ const step=i=>{steps.forEach((s,j)=>s.classList.toggle("on",j===i));lightPath(fsvg,c.flow[i][0].split(","))};
  steps.forEach((s,i)=>s.onclick=()=>{clearInterval(timer);step(i)});step(0);
  sheet.querySelector("[data-flowplay]").onclick=e=>{clearInterval(timer);let i=0;step(0);e.target.textContent="Playing";
-  timer=setInterval(()=>{i++;if(i>=steps.length){clearInterval(timer);e.target.textContent="Play again";return}step(i)},still?1:2600)};
+  timer=setInterval(()=>{i++;if(i>=steps.length){clearInterval(timer);e.target.textContent="Play again";return}step(i)},still?1:2200)};
  cs._stop=()=>clearInterval(timer);
  sheet.querySelector("[data-close]").focus();
 }
