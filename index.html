@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ron Ladin, Software Engineering Student</title>
+<meta name="description" content="Ron Ladin, Software Engineering student at Bar-Ilan University: backend, systems and AI. Open to full-time and student positions.">
+<meta property="og:title" content="Ron Ladin, Software Engineering Student">
+<meta property="og:description" content="Former national-team football player, now a Software Engineering student building backend, systems and AI projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140f17'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' fill='%23f0b264' text-anchor='middle'%3ERL%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: dark plum stage, amber light. Everything else stays quiet so the 3D windows carry the page. */
+:root{--bg:#140f17;--raise:#211a26;--raise2:#2a2131;--ink:#f4ebdf;--soft:#bcaebd;--amber:#f0b264;--line:#3a2f41}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.1}
+a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.btn{display:inline-block;padding:11px 22px;border-radius:40px;border:1px solid var(--amber);text-decoration:none;font-weight:700;font-size:15px;background:none;color:var(--amber);cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--amber);color:var(--bg)}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soft{color:var(--soft)}.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:50;background:var(--amber);color:var(--bg);padding:8px 14px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);background:linear-gradient(var(--bg),transparent)}
+nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:none;font-size:15px;margin-left:20px}
+.hero{min-height:100vh;position:relative;overflow:hidden;perspective:1100px;padding:110px clamp(18px,5vw,64px) 90px;display:flex;flex-direction:column;justify-content:center}
+.pitch{position:absolute;left:50%;bottom:-18vh;width:min(1300px,160vw);aspect-ratio:105/68;margin-left:calc(min(1300px,160vw) / -2);transform:rotateX(64deg);transform-origin:50% 100%;opacity:.5;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+.pitch svg{width:100%;height:100%;stroke:var(--amber);stroke-width:2;fill:none;opacity:.55}
+.intro{position:relative;max-width:1100px;margin:0 auto;width:100%}
+.intro h1{font-size:clamp(3.4rem,11vw,9rem);line-height:.95;letter-spacing:-.01em}
+.lead{font-size:clamp(1.1rem,2.2vw,1.45rem);max-width:40ch;margin:22px 0 0;color:var(--ink)}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;transform-style:preserve-3d;transition:transform .2s ease-out}
+.beat{background:#211a26d9;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:22px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.beat:nth-child(2){animation-delay:.15s}.beat:nth-child(3){animation-delay:.3s}
+.beat:hover{transform:translateZ(40px);border-color:var(--amber)}
+.beat small{display:block;color:var(--amber);font-size:14px;margin-bottom:6px}
+.beat h3{font-size:1.5rem;margin-bottom:8px}.beat p{font-size:15px;color:var(--soft)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotateX(-25deg)}}
+.hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:var(--soft);font-size:14px;text-align:center}
+.hint i{display:block;width:2px;height:30px;margin:8px auto 0;background:linear-gradient(var(--amber),transparent);animation:drip 1.8s infinite}
+@keyframes drip{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){.story{grid-template-columns:1fr;gap:12px;margin-top:32px}.hint{display:none}.hero{padding-top:96px}}
+</style>
+<nav><b>Ron Ladin</b><div><a href="#main">Work</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="hero">
+<div class="pitch" id="pitch" aria-hidden="true"><svg viewBox="0 0 1050 680"><rect x="10" y="10" width="1030" height="660"/><line x1="525" y1="10" x2="525" y2="670"/><circle cx="525" cy="340" r="91"/><rect x="10" y="138" width="165" height="404"/><rect x="875" y="138" width="165" height="404"/><rect x="10" y="248" width="55" height="184"/><rect x="985" y="248" width="55" height="184"/></svg></div>
+<div class="intro">
+<h1>Ron Ladin</h1>
+<p class="lead">Before I wrote code, I spent nine years as a football player, including Israel's national team. Now I study Software Engineering at Bar-Ilan and build backends, systems and apps.</p>
+<div class="story" id="story">
+<div class="beat"><small>On the pitch</small><h3>Nine years of football</h3><p>Including Israel's national team. Daily training, playing for the team and owning the result.</p></div>
+<div class="beat"><small>At Bar-Ilan</small><h3>Software Engineering</h3><p>Third year, GPA 85, graduating summer 2028. 97 in Computer Structure, 94 in Operating Systems.</p></div>
+<div class="beat"><small>Now</small><h3>Backend, systems and AI</h3><p>Open to full-time and student positions.</p><div class="row" style="margin-top:12px"><a class="btn fill" href="#contact">Get in touch</a></div></div>
+</div>
+</div>
+<div class="hint">Scroll to my projects<i></i></div>
+</header>
+
+<style>
+.deck{position:relative;height:calc(var(--n) * 100vh + 100vh)}
+.view{position:sticky;top:0;height:100vh;perspective:1400px;perspective-origin:50% 30%;overflow:hidden}
+.win{position:absolute;left:50%;top:52%;width:min(1000px,92vw);height:min(620px,78vh);margin:calc(min(620px,78vh) / -2) 0 0 calc(min(1000px,92vw) / -2);background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 50px 100px -30px #000;transform-origin:50% 100%;will-change:transform,clip-path;display:flex;flex-direction:column}
+.bar{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.bar b{color:var(--ink);font-weight:700}.bar .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px}
+.bar .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,36px);align-items:center}
+.body h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin-bottom:12px}
+.body ul{padding-left:18px;margin-top:12px;font-size:15px}.body li{margin-bottom:6px}.body li::marker{color:var(--amber)}
+.wideb{grid-template-columns:.8fr 1.4fr}
+.tag{font-size:14px;color:var(--amber);margin-top:10px}
+.media{height:100%;min-height:0;display:grid;place-items:center}
+.phone{height:100%;max-height:520px;aspect-ratio:1/2;border:7px solid #0c090e;border-radius:32px;background:#000;object-fit:cover;box-shadow:0 0 70px -25px #f0b26488}
+.wide{width:100%;max-height:100%;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);background:#000;object-fit:cover}
+.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .3s}
+.rail.show{opacity:1}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--soft)}
+.rail button span{opacity:0;transition:opacity .2s}.rail button:hover span,.rail button:focus-visible span,.rail button.on span{opacity:1}
+.rail button i{width:10px;height:10px;border-radius:50%;border:1px solid var(--soft);transition:all .3s}.rail button.on i{background:var(--amber);border-color:var(--amber);transform:scale(1.3)}
+@media(max-width:760px){.body,.wideb{grid-template-columns:1fr;grid-auto-rows:auto;align-content:start;overflow-y:auto;gap:14px}.body>*{min-height:auto}.body ul,.tag{display:none}.body h2{font-size:1.6rem}.media{height:auto;order:-1}.phone{height:36vh}.win{top:50%}.rail{display:none}.iso{min-height:240px}.stack{scale:.75}}
+</style>
+<main id="main">
+<div class="deck" id="deck">
+<div class="view">
+
+<article class="win" data-name="Baby Log">
+<div class="bar"><b>Baby Log</b>built with AI<span class="live">live demo</span></div>
+<div class="body">
+<div><h2>A family diary for a newborn</h2>
+<p class="soft">Built for my sister. Feeding and sleep timers, diapers, growth and milestones, shared live between family members through Supabase.</p>
+<ul><li>Breastfeeding timer that tracks each side and suggests the next one.</li><li>A 24-hour dial of the day, a weekly chart and a night mode.</li></ul>
+<p class="tag">Built with Claude Code. Interface in Hebrew.</p>
+<div class="row"><a class="btn" href="https://ron-ladin.github.io/baby" target="_blank" rel="noopener">Open Baby Log</a></div></div>
+<div class="media"><video class="phone" src="baby.mp4" poster="baby.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Baby Log with made-up data and fast-forwarded timers"></video></div>
+</div></article>
+
+<article class="win" data-name="Fitness Log">
+<div class="bar"><b>Fitness Log</b>built with AI<span class="live">live demo</span></div>
+<div class="body">
+<div><h2>Workouts, runs and meals, offline</h2>
+<p class="soft">Workout templates that remember last session's weights, run pacing, and nutrition from Israel's national food database with barcode scanning.</p>
+<ul><li>All data stays on the phone and works without a connection.</li><li>Charts for the last eight weeks and personal records.</li></ul>
+<p class="tag">Built with Claude Code. Interface in Hebrew.</p>
+<div class="row"><a class="btn" href="https://ron-ladin.github.io/fitlog" target="_blank" rel="noopener">Open Fitness Log</a></div></div>
+<div class="media"><video class="phone" src="fitlog.mp4" poster="fitlog.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Fitness Log with made-up data"></video></div>
+</div></article>
+
+<article class="win" data-name="Syncademic">
+<div class="bar"><b>Syncademic</b>team of 5<span class="live">recorded run</span></div>
+<div class="body wideb">
+<div><h2>Conflict-free exam timetables</h2>
+<p class="soft">A desktop app that solves university exam scheduling as a constraint-satisfaction problem.</p>
+<ul><li>I designed the six-layer architecture and the backtracking solver with the MRV heuristic.</li><li>I drove testing with pytest.</li></ul>
+<p class="tag">Python, PyQt6, multiprocessing, pytest</p>
+<div class="row"><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">View code</a></div></div>
+<div class="media"><video class="wide" src="syncademic.mp4" poster="syncademic.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Syncademic generating schedules from sample data"></video></div>
+</div></article>
+
+<style>
+.iso{width:100%;height:100%;min-height:260px;display:grid;place-items:center;perspective:900px;cursor:grab;touch-action:pan-y;user-select:none}
+.iso:active{cursor:grabbing}
+.stack{position:relative;width:240px;height:150px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz,-38deg))}
+.layer{position:absolute;inset:0;border-radius:14px;border:1px solid var(--amber);background:#2a213199;backdrop-filter:blur(2px);display:grid;place-items:center;font-weight:700;font-size:14px;transform:translateZ(calc(var(--i) * 62px));transition:transform .4s,background .3s;box-shadow:0 0 30px -10px #f0b26466}
+.layer:hover,.layer.on{background:var(--amber);color:var(--bg);transform:translateZ(calc(var(--i) * 62px + 18px))}
+.layer span{transform:rotateZ(calc(var(--rz,-38deg) * -1))}
+.cap{min-height:3em;font-size:14px;text-align:center;margin-top:8px}
+</style>
+<article class="win" data-name="Cloud File Manager">
+<div class="bar"><b>Cloud File Manager</b>team of 2<span class="live">drag to rotate</span></div>
+<div class="body">
+<div><h2>A Google Drive-inspired system</h2>
+<p class="soft">Web and mobile clients talk to a Node.js API, which keeps metadata in MongoDB and hands raw files to a multithreaded C++ TCP server.</p>
+<ul><li>I designed the layered architecture and helped build the C++ server's thread pool.</li><li>I built parts of the API: JWT authentication, files and sharing. All of it runs in Docker Compose.</li></ul>
+<div class="row"><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">View code</a></div></div>
+<div class="media"><div style="width:100%"><div class="iso" id="iso" aria-label="Architecture layers, drag to rotate"><div class="stack" id="stackEl">
+<div class="layer" style="--i:0" data-d="C++ TCP server: a thread pool serves many clients safely and stores the raw files."><span>C++ TCP server</span></div>
+<div class="layer" style="--i:1" data-d="MongoDB: users, file metadata and sharing permissions."><span>MongoDB</span></div>
+<div class="layer" style="--i:2" data-d="Node.js and Express REST API with JWT authentication."><span>Node.js API</span></div>
+<div class="layer" style="--i:3" data-d="React on the web and React Native on mobile."><span>React clients</span></div>
+</div></div><p class="cap soft" id="cap">Hover or tap a layer to see what it does.</p></div></div>
+</div></article>
+
+<style>
+.bars{width:100%;display:grid;gap:12px}
+.gb{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.gb i{grid-column:1/-1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.gb i::after{content:"";display:block;height:100%;width:calc(var(--v) * 1% * var(--grow,0));background:var(--amber);border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.gb b{color:var(--amber)}
+</style>
+<article class="win" data-name="About">
+<div class="bar"><b>About</b>education and skills</div>
+<div class="body">
+<div><h2>How I work</h2>
+<p class="soft">I own projects from architecture to tests and documentation. With AI, I plan the modules and edge cases first, design with UML, then pair on code and read every suggestion before it goes in.</p>
+<p class="tag">Python, Java, C, C++, JavaScript, Node.js, React, React Native, FastAPI, MongoDB, Docker, Linux, Bash</p>
+<p class="soft" style="font-size:15px;margin-top:10px">Hebrew (native), English (fluent)</p></div>
+<div class="media"><div class="bars" id="bars">
+<p><b>B.Sc. Software Engineering, Bar-Ilan</b><br><span class="soft">Graduating summer 2028. GPA 85.</span></p>
+<div class="gb" style="--v:97">Computer Structure<b>97</b><i></i></div>
+<div class="gb" style="--v:94">Operating Systems<b>94</b><i></i></div>
+<div class="gb" style="--v:94">Advanced Programming<b>94</b><i></i></div>
+<div class="gb" style="--v:89">Object-Oriented Programming<b>89</b><i></i></div>
+</div></div>
+</div></article>
+
+</div>
+</div>
+</main>
+<div class="rail" id="rail" role="navigation" aria-label="Windows"></div>
+
+<style>
+#contact{min-height:80vh;display:grid;place-items:center;text-align:center;padding:80px 20px}
+#contact h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:16px}
+#contact .big{font-size:clamp(1.1rem,2.4vw,1.5rem);margin-top:18px;overflow-wrap:anywhere}
+#contact .row{justify-content:center}
+</style>
+<section id="contact"><div>
+<h2>Let's talk</h2>
+<p class="soft">Based in Ra'anana, Israel. Open to full-time and student positions.</p>
+<p class="big"><a href="mailto:ronladin99@gmail.com">ronladin99@gmail.com</a><br><a href="tel:+972548161517">054-816-1517</a></p>
+<div class="row"><a class="btn fill" href="https://www.linkedin.com/in/ron-ladin-88246937b/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ron-ladin" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+
+<script>
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+
+/* hero: tilt the story with the pointer, flatten the pitch as you scroll */
+const hero=document.getElementById("hero"),story=document.getElementById("story"),pitch=document.getElementById("pitch");
+hero.addEventListener("pointermove",e=>{if(still||e.pointerType!=="mouse")return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;story.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
+hero.addEventListener("pointerleave",()=>story.style.transform="");
+if(!still)addEventListener("scroll",()=>{const k=clamp(scrollY/innerHeight);pitch.style.transform=`rotateX(${64+k*20}deg) translateY(${k*10}vh)`;pitch.style.opacity=.5*(1-k)},{passive:true});
+
+/* windows that open on scroll */
+const deck=document.getElementById("deck"),wins=[...deck.querySelectorAll(".win")],rail=document.getElementById("rail");
+deck.style.setProperty("--n",wins.length);
+wins.forEach((w,i)=>{const bt=document.createElement("button");bt.innerHTML=`<span>${w.dataset.name}</span><i></i>`;bt.setAttribute("aria-label",`Open ${w.dataset.name}`);
+ bt.onclick=()=>scrollTo({top:deck.offsetTop+(i+1)*(deck.offsetHeight-innerHeight)/wins.length,behavior:still?"auto":"smooth"});rail.append(bt)});
+const dots=[...rail.children];
+function frame(){
+ const r=deck.getBoundingClientRect(),p=clamp(-r.top/(deck.offsetHeight-innerHeight)),f=p*wins.length;
+ rail.classList.toggle("show",r.top<innerHeight*.5&&r.bottom>innerHeight*.5);
+ wins.forEach((w,i)=>{
+  const e=ease(clamp(f-i)),open=ease(clamp((f-i-.3)/.7)),back=clamp(f-i-1,0,3);
+  w.style.zIndex=i;
+  w.style.transform=`translate3d(0,${(1-e)*75}vh,${-back*200}px) rotateX(${(1-e)*58-back*4}deg) translateY(${-back*5}vh)`;
+  w.style.clipPath=`inset(0 0 calc((100% - 46px) * ${1-open}) 0 round 18px)`;
+  w.style.opacity=e<.02?0:clamp(1-(back-1.4));
+  w.style.filter=back>0?`brightness(${1-back*.25})`:"";
+  const v=w.querySelector("video");if(v){const on=open>.85&&back<.4;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()}
+  if(w.dataset.name==="About")w.style.setProperty("--grow",open>.8?1:0);
+  dots[i].classList.toggle("on",f>i&&f<=i+1.5||(i===wins.length-1&&f>i));
+ });
+}
+if(still){deck.style.height="auto";deck.querySelector(".view").style.cssText="position:static;height:auto;display:grid;gap:24px;padding:24px 0";
+ wins.forEach(w=>{w.style.cssText="position:relative;left:auto;top:auto;margin:0 auto";w.style.setProperty("--grow",1)})}
+else{addEventListener("scroll",()=>requestAnimationFrame(frame),{passive:true});addEventListener("resize",frame);frame()}
+
+/* 3D architecture: drag to rotate, hover to explain */
+(()=>{const iso=document.getElementById("iso"),st=document.getElementById("stackEl"),cap=document.getElementById("cap");let rz=-38,x0=null;
+ iso.addEventListener("pointerdown",e=>{x0=e.clientX;iso.setPointerCapture(e.pointerId)});
+ iso.addEventListener("pointermove",e=>{if(x0===null)return;rz+=(e.clientX-x0)*.5;x0=e.clientX;st.style.setProperty("--rz",rz+"deg")});
+ iso.addEventListener("pointerup",()=>x0=null);
+ st.querySelectorAll(".layer").forEach(l=>{const show=()=>{st.querySelectorAll(".layer").forEach(o=>o.classList.toggle("on",o===l));cap.textContent=l.dataset.d};
+  l.addEventListener("pointerenter",show);l.addEventListener("click",show)});
+ if(!still){let t=0;const idle=()=>{if(x0===null){t+=.004;st.style.setProperty("--rz",(rz+Math.sin(t)*12)+"deg")}requestAnimationFrame(idle)};idle()}})();
+</script>
+</body>
+</html>
