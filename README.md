@@ -1,6 +1,6 @@
 # Ron Ladin, personal page
 
-Personal landing page: a short intro, then project windows that open in 3D as you scroll, with recorded demos of Baby Log, Fitness Log and Syncademic.
+Personal page laid out as a route map: football, the degree, grades, projects, and the next stop. The trail draws itself as you scroll. Projects open into breakdowns with interactive architecture, and the demos play in a chaptered player.
 
 - `index.html`: the whole page (HTML, CSS and JavaScript in one file)
 - `*.mp4`, `*.jpg`: demo recordings and their poster images (made-up data)

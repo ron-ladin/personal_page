@@ -23,158 +23,194 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#route">Skip to content</a>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);background:linear-gradient(var(--bg),transparent)}
-nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:none;font-size:15px;margin-left:20px}
-.hero{min-height:100vh;position:relative;overflow:hidden;perspective:1100px;padding:110px clamp(18px,5vw,64px) 90px;display:flex;flex-direction:column;justify-content:center}
-.pitch{position:absolute;left:50%;bottom:-18vh;width:min(1300px,160vw);aspect-ratio:105/68;margin-left:calc(min(1300px,160vw) / -2);transform:rotateX(64deg);transform-origin:50% 100%;opacity:.5;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
-.pitch svg{width:100%;height:100%;stroke:var(--amber);stroke-width:2;fill:none;opacity:.55}
-.intro{position:relative;max-width:1100px;margin:0 auto;width:100%}
-.intro h1{font-size:clamp(3.4rem,11vw,9rem);line-height:.95;letter-spacing:-.01em}
-.lead{font-size:clamp(1.1rem,2.2vw,1.45rem);max-width:40ch;margin:22px 0 0;color:var(--ink)}
-.story{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;transform-style:preserve-3d;transition:transform .2s ease-out}
-.beat{background:#211a26d9;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:22px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.beat:nth-child(2){animation-delay:.15s}.beat:nth-child(3){animation-delay:.3s}
-.beat:hover{transform:translateZ(40px);border-color:var(--amber)}
-.beat small{display:block;color:var(--amber);font-size:14px;margin-bottom:6px}
-.beat h3{font-size:1.5rem;margin-bottom:8px}.beat p{font-size:15px;color:var(--soft)}
-@keyframes rise{from{opacity:0;transform:translateY(40px) rotateX(-25deg)}}
-.hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:var(--soft);font-size:14px;text-align:center}
-.hint i{display:block;width:2px;height:30px;margin:8px auto 0;background:linear-gradient(var(--amber),transparent);animation:drip 1.8s infinite}
+/* Map plan: the page is one long route. A dotted amber trail is drawn as you scroll; each stop adds
+   content below the last. The final leg to the treasure stays dashed: not travelled yet. */
+.topo{position:fixed;inset:0;z-index:-1;opacity:.13;pointer-events:none}
+.topo path{fill:none;stroke:var(--amber);stroke-width:1}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px);background:linear-gradient(var(--bg) 40%,transparent)}
+nav b{font:500 1.2rem Fraunces,serif}nav a{color:var(--soft);text-decoration:none;font-size:15px;margin-left:20px}
+.legend{position:fixed;left:50%;transform:translateX(-50%);top:22px;z-index:15;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:10px}
+.legend .bar2{width:120px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.legend .bar2 i{display:block;height:100%;width:0;background:var(--amber)}
+.top{min-height:88vh;display:grid;place-items:center;text-align:center;padding:110px 20px 40px;position:relative}
+.top h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.95}
+.top p{max-width:46ch;margin:22px auto 0;font-size:clamp(1.05rem,2vw,1.3rem)}
+.compass{width:84px;height:84px;margin:0 auto 26px;animation:spin 14s linear infinite}
+.compass circle,.compass path{fill:none;stroke:var(--amber);stroke-width:1.5}.compass .n{fill:var(--amber);stroke:none}
+@keyframes spin{50%{transform:rotate(14deg)}}
+.go{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;color:var(--soft);font-size:14px;text-decoration:none}
+.go i{width:2px;height:34px;background:linear-gradient(var(--amber),transparent);animation:drip 1.8s infinite}
 @keyframes drip{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);opacity:0}}
-@media(max-width:760px){.story{grid-template-columns:1fr;gap:12px;margin-top:32px}.hint{display:none}.hero{padding-top:96px}}
 </style>
-<nav><b>Ron Ladin</b><div><a href="#main">Work</a><a href="#contact">Contact</a></div></nav>
-<header class="hero" id="hero">
-<div class="pitch" id="pitch" aria-hidden="true"><svg viewBox="0 0 1050 680"><rect x="10" y="10" width="1030" height="660"/><line x1="525" y1="10" x2="525" y2="670"/><circle cx="525" cy="340" r="91"/><rect x="10" y="138" width="165" height="404"/><rect x="875" y="138" width="165" height="404"/><rect x="10" y="248" width="55" height="184"/><rect x="985" y="248" width="55" height="184"/></svg></div>
-<div class="intro">
+<svg class="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M-50 120 C200 60 380 200 620 140 S1000 40 1260 120"/><path d="M-50 170 C220 110 380 250 640 190 S1000 90 1260 170"/>
+<path d="M-50 520 C180 600 420 450 700 540 S1050 640 1260 560"/><path d="M-50 570 C190 650 420 500 700 590 S1050 690 1260 610"/>
+<path d="M880 300 C960 260 1060 300 1050 370 S930 450 870 400 S820 330 880 300Z"/><path d="M890 320 C950 295 1030 320 1025 368 S940 420 895 390 S850 340 890 320Z"/>
+<path d="M140 330 C220 300 300 340 290 400 S180 460 130 420 S80 360 140 330Z"/>
+</svg>
+<nav><b>Ron Ladin</b><div><a href="#route">The route</a><a href="#treasure">Contact</a></div></nav>
+<div class="legend" aria-hidden="true"><span>Route so far</span><span class="bar2"><i id="prog"></i></span></div>
+
+<header class="top">
+<div>
+<svg class="compass" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><circle cx="42" cy="42" r="30" stroke-dasharray="2 5"/><path class="n" d="M42 10 L48 42 L42 38 L36 42Z"/><path d="M42 74 L48 42 L42 46 L36 42Z"/></svg>
 <h1>Ron Ladin</h1>
-<p class="lead">Until I was 19, I played football for Hapoel Ra'anana and for Israel's under-16 national team. What pulled me into software was solving hard problems: you think something through, and suddenly there's a finished product you didn't believe you could build. At first it felt like magic. Now I'm in my third year of Software Engineering at Bar-Ilan.</p>
-<div class="story" id="story">
-<div class="beat"><small>On the pitch</small><h3>Football, until 19</h3><p>Hapoel Ra'anana, and Israel's under-16 national team.</p></div>
-<div class="beat"><small>At Bar-Ilan</small><h3>Software Engineering</h3><p>Third year, GPA 85, graduating summer 2028. 97 in Computer Structure, 94 in Operating Systems.</p></div>
-<div class="beat"><small>Now</small><h3>Looking for a team</h3><p>One I can learn from and grow with as a backend or networking developer, where AI is part of the daily work. Full-time or as a student.</p><div class="row" style="margin-top:12px"><a class="btn fill" href="#contact">Get in touch</a></div></div>
+<p class="soft">This is the route that brought me here: from a football pitch, through a degree, to the projects I built. The last stop on the map isn't reached yet.</p>
+<a class="go" href="#route">Follow the route<i></i></a>
 </div>
-</div>
-<div class="hint">Scroll to my projects<i></i></div>
 </header>
 
 <style>
-.snap{position:absolute;left:0;width:1px;height:1px}
-.deck{position:relative;height:calc(var(--n) * 70vh + 100vh)}
-.view{position:sticky;top:0;height:100vh;perspective:1400px;perspective-origin:50% 30%;overflow:hidden}
-.win{position:absolute;left:50%;top:52%;width:min(1040px,92vw);height:min(640px,80vh);margin:calc(min(640px,80vh) / -2) 0 0 calc(min(1040px,92vw) / -2);background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 50px 100px -30px #000;transform-origin:50% 100%;will-change:transform,clip-path,opacity;display:flex;flex-direction:column;backface-visibility:hidden}
-.win::after{content:"";position:absolute;inset:0;border-radius:18px;background:#0c080e;opacity:var(--dim,0);pointer-events:none}
-.bar{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
-.bar b{color:var(--ink);font-weight:700}.bar .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px}
-.bar .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
-.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,36px);align-items:center}
-.wideb{grid-template-columns:.85fr 1.3fr}
-.body h2{font-size:clamp(1.8rem,3.4vw,2.7rem);margin-bottom:12px}
-.body ul{padding-left:18px;margin-top:12px;font-size:15px}.body li{margin-bottom:6px}.body li::marker{color:var(--amber)}
-.tag{font-size:14px;color:var(--amber);margin-top:10px}
-.media{height:100%;min-height:0;display:grid;place-items:center}
-.play{position:relative;display:block;height:100%;max-height:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:32px}
-.play video,.play img{display:block;height:100%;width:100%;object-fit:cover;border-radius:inherit}
-.play.phone{aspect-ratio:1/2;max-height:540px;border:7px solid #0c090e;box-shadow:0 0 70px -25px #f0b26488}
-.play.wide{width:100%;height:auto;aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line)}
-.play .pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#140f17e6;color:var(--ink);border:1px solid var(--amber);border-radius:30px;padding:8px 14px;font:700 13px Manrope,sans-serif;white-space:nowrap;transition:transform .25s}
-.play:hover .pill,.play:focus-visible .pill{transform:translateX(-50%) translateY(-4px);background:var(--amber);color:var(--bg)}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13px;color:var(--soft)}.stats b{color:var(--ink)}
-.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .3s;pointer-events:none}
-.rail.show{opacity:1;pointer-events:auto}
-.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--soft)}
-.rail button span{opacity:0;transition:opacity .2s}.rail button:hover span,.rail button:focus-visible span,.rail button.on span{opacity:1}
-.rail button i{width:10px;height:10px;border-radius:50%;border:1px solid var(--soft);transition:all .3s}.rail button.on i{background:var(--amber);border-color:var(--amber);transform:scale(1.3)}
-@media(max-width:760px){.body,.wideb{grid-template-columns:1fr;grid-auto-rows:auto;align-content:start;overflow-y:auto;gap:14px}.body>*{min-height:auto}.body ul,.tag{display:none}.body h2{font-size:1.55rem}.media{height:auto;order:-1}.play.phone{height:34vh}.rail{display:none}}
+#route{position:relative;max-width:1120px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 40px}
+.trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
+.trail .ghost{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+.trail .done{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+.trail .next{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:14 14;opacity:.45}
+.stop{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:22px;max-width:780px;margin:0 0 110px;opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.stop.right{margin-left:auto}
+.stop.in{opacity:1;transform:none}
+.pin{width:72px;height:72px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:500 1.6rem Fraunces,serif;color:var(--soft);position:relative;z-index:1;transition:border-color .5s,color .5s,box-shadow .5s}
+.stop.reached .pin{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 8px #f0b2641a,0 0 40px -6px #f0b26499}
+.kicker{color:var(--amber);font-size:14px;margin:6px 0 4px}
+.stop h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-bottom:14px}
+.stop p{max-width:62ch}.stop p+p{margin-top:12px}
+.panel{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,28px);margin-top:20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.facts span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:14px;color:var(--soft)}.facts b{color:var(--ink)}
+@media(max-width:860px){.legend{display:none}}
+@media(max-width:760px){.stop,.stop.right{grid-template-columns:48px minmax(0,1fr);gap:14px;margin:0 0 80px}.pin{width:48px;height:48px;font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){.stop{opacity:1;transform:none}}
 </style>
-<main id="main">
-<div class="deck" id="deck">
-<div class="view">
-
-<article class="win" data-name="Baby Log">
-<div class="bar"><b>Baby Log</b>built with AI<span class="live">live demo</span></div>
-<div class="body">
-<div><h2>A family diary for a newborn</h2>
-<p class="soft">My sister needed a way to keep track of her baby, so I built her one with Claude. Today the whole family uses it: both parents, the grandparents and the uncles, each from their own phone.</p>
-<p class="tag">Built with Claude Code. Interface in Hebrew.</p>
-<div class="row"><a class="btn" href="https://ron-ladin.github.io/baby" target="_blank" rel="noopener">Open Baby Log</a></div></div>
-<div class="media"><button class="play phone" data-player="baby" aria-label="Play the Baby Log demo full screen"><video src="baby.mp4" poster="baby.jpg" muted loop playsinline preload="metadata"></video><span class="pill">Watch full screen</span></button></div>
-</div></article>
-
-<article class="win" data-name="Fitness Log">
-<div class="bar"><b>Fitness Log</b>built with AI<span class="live">live demo</span></div>
-<div class="body">
-<div><h2>Workouts, runs and meals, offline</h2>
-<p class="soft">My own training log. It remembers what I lifted last time, tracks my runs, and counts meals from Israel's national food database or a barcode scan.</p>
-<p class="tag">Built with Claude Code. Interface in Hebrew.</p>
-<div class="row"><a class="btn" href="https://ron-ladin.github.io/fitlog" target="_blank" rel="noopener">Open Fitness Log</a></div></div>
-<div class="media"><button class="play phone" data-player="fitlog" aria-label="Play the Fitness Log demo full screen"><video src="fitlog.mp4" poster="fitlog.jpg" muted loop playsinline preload="metadata"></video><span class="pill">Watch full screen</span></button></div>
-</div></article>
-
-<article class="win" data-name="Syncademic">
-<div class="bar"><b>Syncademic</b>team of 5<span class="live">recorded run</span></div>
-<div class="body wideb">
-<div><h2>Conflict-free exam timetables</h2>
-<p class="soft">An app that builds conflict-free exam timetables for a university. The hard part was producing so many options in a short time. It was also my first project with Claude as a real partner.</p>
-<div class="stats"><span><b>6</b> layers</span><span><b>971</b> tests</span><span>Python, PyQt6</span></div>
-<div class="row"><button class="btn fill" data-case="sync">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">Code</a></div></div>
-<div class="media"><button class="play wide" data-player="sync" aria-label="Play the Syncademic demo full screen"><video src="syncademic.mp4" poster="syncademic.jpg" muted loop playsinline preload="metadata"></video><span class="pill">Watch the full demo, step by step</span></button></div>
-</div></article>
-
-<article class="win" data-name="Cloud File Manager">
-<div class="bar"><b>Cloud File Manager</b>team of 2<span class="live">architecture</span></div>
-<div class="body">
-<div><h2>A Google Drive-inspired system</h2>
-<p class="soft">Web and mobile clients, a Node.js REST API, MongoDB, and a multithreaded C++ TCP server that compresses and stores the files.</p>
-<div class="stats"><span><b>5</b> layers</span><span>C++, Node.js, React Native</span><span>Docker</span></div>
-<div class="row"><button class="btn fill" data-case="drive">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">Code</a></div></div>
-<div class="media"><button class="play phone" data-case="drive" aria-label="Open the Cloud File Manager breakdown"><img src="drive-1.jpg" alt="My Drive screen of the mobile app"><span class="pill">Open the breakdown</span></button></div>
-</div></article>
+<main id="route">
+<svg class="trail" id="trail" aria-hidden="true"><defs><mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path id="maskpath" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></mask></defs>
+<path class="ghost" id="ghost"/><path class="done" id="done" mask="url(#reveal)"/><path class="next" id="next"/></svg>
 
 <style>
-.bars{width:100%;display:grid;gap:12px}
-.gb{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
-.gb i{grid-column:1/-1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
-.gb i::after{content:"";display:block;height:100%;width:calc(var(--v) * 1% * var(--grow,0));background:var(--amber);border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.gb b{color:var(--amber)}
+.pitch2{width:100%;max-width:420px;margin-top:20px;opacity:.85}
+.pitch2 rect,.pitch2 line,.pitch2 circle{fill:none;stroke:var(--amber);stroke-width:2}
+.pitch2 .ball{fill:var(--ink);stroke:none}
 </style>
-<article class="win" data-name="About">
-<div class="bar"><b>About</b>education and skills</div>
-<div class="body">
-<div><h2>How I work</h2>
-<p class="soft">I like to plan before I code: the modules, the edge cases and the tests come first. I use Claude every day, and I don't merge code I can't explain.</p>
-<p class="tag">Python, Java, C, C++, JavaScript, Node.js, React, React Native, FastAPI, MongoDB, Docker, Linux, Bash</p>
-<p class="soft" style="font-size:15px;margin-top:10px">Hebrew (native), English (fluent)</p></div>
-<div class="media"><div class="bars">
-<p><b>B.Sc. Software Engineering, Bar-Ilan</b><br><span class="soft">Graduating summer 2028. GPA 85.</span></p>
-<div class="gb" style="--v:97">Computer Structure<b>97</b><i></i></div>
-<div class="gb" style="--v:94">Operating Systems<b>94</b><i></i></div>
-<div class="gb" style="--v:94">Advanced Programming<b>94</b><i></i></div>
-<div class="gb" style="--v:89">Object-Oriented Programming<b>89</b><i></i></div>
-</div></div>
-</div></article>
-
-</div>
-</div>
-</main>
-<div class="rail" id="rail" role="navigation" aria-label="Windows"></div>
-
-<style>
-#contact{min-height:80vh;display:grid;place-items:center;text-align:center;padding:80px 20px}
-#contact h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:16px}
-#contact .big{font-size:clamp(1.1rem,2.4vw,1.5rem);margin-top:18px;overflow-wrap:anywhere}
-#contact .row{justify-content:center}
-</style>
-<section id="contact"><div>
-<h2>Let's talk</h2>
-<p class="soft">Based in Ra'anana, Israel. Open to full-time and student positions.</p>
-<p class="big"><a href="mailto:ronladin99@gmail.com">ronladin99@gmail.com</a><br><a href="tel:+972548161517">054-816-1517</a></p>
-<div class="row"><a class="btn fill" href="https://www.linkedin.com/in/ron-ladin-88246937b/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ron-ladin" target="_blank" rel="noopener">GitHub</a></div>
+<section class="stop" data-stop>
+<div class="pin">1</div>
+<div><p class="kicker">Hapoel Ra'anana, until I was 19</p>
+<h2>It started on a football pitch</h2>
+<p>I played football at Hapoel Ra'anana until I was 19, and I was part of Israel's under-16 national team.</p>
+<svg class="pitch2" viewBox="0 0 420 260" aria-hidden="true"><rect x="4" y="4" width="412" height="252" rx="4"/><line x1="210" y1="4" x2="210" y2="256"/><circle cx="210" cy="130" r="38"/><rect x="4" y="66" width="62" height="128"/><rect x="354" y="66" width="62" height="128"/><circle class="ball" id="ball" cx="120" cy="150" r="6"/></svg>
+<div class="facts"><span><b>Hapoel Ra'anana</b> until 19</span><span><b>Israel</b> under-16</span></div>
 </div></section>
 
+<section class="stop right" data-stop>
+<div class="pin">2</div>
+<div><p class="kicker">Why software</p>
+<h2>The moment it clicked</h2>
+<p>What pulled me in was solving hard problems. You think something through, and suddenly there's a finished product you didn't believe you could build. At first it felt like magic.</p>
+</div></section>
+
+<section class="stop" data-stop>
+<div class="pin">3</div>
+<div><p class="kicker">2024 to 2028</p>
+<h2>Software Engineering at Bar-Ilan</h2>
+<p>B.Sc. at the Alexander Kofkin Faculty of Engineering. I'm in my third year, with four semesters to go, and I graduate in summer 2028.</p>
+<div class="facts"><span><b>GPA</b> 85</span><span><b>3rd</b> year</span><span>Now taking <b>Computer Networking</b></span></div>
+</div></section>
+
+<style>
+.grades{display:grid;gap:14px}
+.gr{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:end}
+.gr b{font:500 2rem Fraunces,serif;color:var(--amber);line-height:1}
+.gr i{grid-column:1/-1;height:8px;border-radius:6px;background:var(--line);overflow:hidden}
+.gr i::after{content:"";display:block;height:100%;width:0;background:var(--amber);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.stop.in .gr i::after{width:calc(var(--v) * 1%)}
+.gr small{grid-column:1/-1;color:var(--soft);font-size:14px}
+</style>
+<section class="stop right" data-stop>
+<div class="pin">4</div>
+<div><p class="kicker">Courses that shaped me</p>
+<h2>The grades that mattered</h2>
+<div class="panel grades">
+<div class="gr" style="--v:97"><span>Computer Structure</span><b>97</b><i></i></div>
+<div class="gr" style="--v:94"><span>Operating Systems</span><b>94</b><i></i><small>Linux internals, processes and threads, synchronization, signals, scheduling, memory management, Bash.</small></div>
+<div class="gr" style="--v:94"><span>Advanced Programming</span><b>94</b><i></i></div>
+<div class="gr" style="--v:89"><span>Object-Oriented Programming (Java)</span><b>89</b><i></i></div>
+<div class="gr" style="--v:87"><span>Foundations of Software Engineering</span><b>87</b><i></i></div>
+</div></div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.proj h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:8px}
+.proj+.proj{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.play{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden}
+.play img,.play video{display:block;width:100%;height:100%;object-fit:cover}
+.play.wide{aspect-ratio:16/10;border:1px solid var(--line)}
+.play.phone{width:min(200px,100%);aspect-ratio:1/2;border:6px solid #0c090e;border-radius:26px;margin:0 auto}
+.play .pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#140f17e6;color:var(--ink);border:1px solid var(--amber);border-radius:30px;padding:7px 13px;font:700 13px Manrope,sans-serif;white-space:nowrap;transition:transform .25s,background .25s}
+.play:hover .pill,.play:focus-visible .pill{transform:translateX(-50%) translateY(-3px);background:var(--amber);color:var(--bg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.duo>div{text-align:center}.duo h4{font:500 1.25rem Fraunces,serif;margin:12px 0 4px}.duo p{font-size:15px;color:var(--soft);margin:0 auto}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13px;color:var(--soft)}.stats b{color:var(--ink)}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:1fr}}
+</style>
+<section class="stop" data-stop style="max-width:1000px">
+<div class="pin">5</div>
+<div><p class="kicker">What I built</p>
+<h2>Projects</h2>
+<div class="panel">
+<div class="proj">
+<div><h3>Syncademic</h3>
+<p class="soft">An app that builds conflict-free exam timetables for a whole university, in a team of five. The hard part was producing so many options in a short time. It was also my first project with Claude as a real partner: when the app got too slow, we traced it to the same processing running twice, in two places, because a definition wasn't written clearly and precisely enough.</p>
+<div class="stats"><span><b>6</b> layers</span><span><b>971</b> tests</span><span>Python, PyQt6</span></div>
+<div class="row"><button class="btn fill" data-case="sync">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">Code</a></div></div>
+<button class="play wide" data-player="sync" aria-label="Play the full Syncademic demo"><img src="syncademic.jpg" alt="Syncademic showing a full exam timetable"><span class="pill">Watch the full demo, step by step</span></button>
+</div>
+<div class="proj">
+<div><h3>Cloud File Manager</h3>
+<p class="soft">A Google Drive-inspired system, with a partner. Web and mobile clients, a Node.js API with MongoDB, and a multithreaded C++ server that compresses and stores the files.</p>
+<div class="stats"><span><b>5</b> layers</span><span>C++, Node.js, React Native</span><span>Docker</span></div>
+<div class="row"><button class="btn fill" data-case="drive">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">Code</a></div></div>
+<button class="play phone" data-case="drive" aria-label="Open the Cloud File Manager breakdown"><img src="drive-1.jpg" alt="My Drive screen of the mobile app"><span class="pill">Open the breakdown</span></button>
+</div>
+<div class="proj" style="display:block">
+<h3>Built with AI, for real people</h3>
+<p class="soft">I describe the need, choose the design and test the result, and Claude writes the code. Both apps install on a phone. Their interface is in Hebrew.</p>
+<div class="duo">
+<div><button class="play phone" data-player="baby" aria-label="Play the Baby Log demo"><img src="baby.jpg" alt="Baby Log today screen"><span class="pill">Watch</span></button><h4>Baby Log</h4><p>My sister needed a way to keep track of her baby. Today the whole family uses it: both parents, the grandparents and the uncles.</p><div class="row" style="justify-content:center"><a class="btn" href="https://ron-ladin.github.io/baby" target="_blank" rel="noopener">Open</a></div></div>
+<div><button class="play phone" data-player="fitlog" aria-label="Play the Fitness Log demo"><img src="fitlog.jpg" alt="Fitness Log home screen"><span class="pill">Watch</span></button><h4>Fitness Log</h4><p>My own training log: last session's weights, runs, and meals from Israel's food database or a barcode scan.</p><div class="row" style="justify-content:center"><a class="btn" href="https://ron-ladin.github.io/fitlog" target="_blank" rel="noopener">Open</a></div></div>
+</div></div>
+</div></div></section>
+
+<section class="stop right" data-stop>
+<div class="pin">6</div>
+<div><p class="kicker">How I work</p>
+<h2>Plan first, then code</h2>
+<p>The modules, the edge cases and the tests come before the first line of code. I use Claude every day to plan, design and pair on code, and I don't merge anything I can't explain.</p>
+<div class="facts"><span>Python</span><span>Java</span><span>C</span><span>C++</span><span>JavaScript</span><span>Node.js</span><span>React</span><span>FastAPI</span><span>MongoDB</span><span>Docker</span><span>Linux</span><span>Hebrew, English</span></div>
+</div></section>
+
+<style>
+#treasure{margin-bottom:40px}
+#treasure .pin{border-style:dashed;font-size:2rem}
+#treasure.reached .pin{border-style:dashed}
+.xmark{font-family:Fraunces,serif}
+.chest{border:1px dashed var(--amber);background:transparent}
+.chest .big{font-size:clamp(1.1rem,2.2vw,1.4rem);overflow-wrap:anywhere;margin-top:10px}
+</style>
+<section class="stop" id="treasure" data-stop>
+<div class="pin xmark" aria-hidden="true">✕</div>
+<div><p class="kicker">Not reached yet</p>
+<h2>The treasure: a team to learn from</h2>
+<p>I'm looking for a team I can learn from and grow with, as a backend or networking developer, where AI is part of the daily work. Full-time or as a student. This part of the map is still dashed.</p>
+<div class="panel chest">
+<p>Based in Ra'anana, Israel.</p>
+<p class="big"><a href="mailto:ronladin99@gmail.com">ronladin99@gmail.com</a><br><a href="tel:+972548161517">054-816-1517</a></p>
+<div class="row"><a class="btn fill" href="https://www.linkedin.com/in/ron-ladin-88246937b/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ron-ladin" target="_blank" rel="noopener">GitHub</a></div>
+</div></div></section>
+</main>
+
+<style>
+.stop.in #ball{animation:kick 3.2s ease-in-out infinite}
+@keyframes kick{40%{transform:translate(150px,-50px)}70%{transform:translate(230px,-20px)}}
+</style>
 <style>
 .case{position:fixed;inset:0;z-index:40;background:#0d0a0fcc;display:none;perspective:1600px}
 .case.open{display:block}
@@ -252,43 +288,35 @@ nav b{font:500 1.25rem Fraunces,serif}nav a{color:var(--soft);text-decoration:no
 
 <script>
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3),$=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* hero: tilt the story, flatten the pitch */
-const hero=$("#hero"),story=$("#story"),pitch=$("#pitch");
-hero.addEventListener("pointermove",e=>{if(still||e.pointerType!=="mouse")return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;story.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
-hero.addEventListener("pointerleave",()=>story.style.transform="");
-
-/* windows: scroll sets a target, a smoothed value follows it */
-const deck=$("#deck"),wins=[...deck.querySelectorAll(".win")],rail=$("#rail"),N=wins.length;
-deck.style.setProperty("--n",N);
-const span=()=>deck.offsetHeight-innerHeight;
-wins.forEach((w,i)=>{const s=document.createElement("i");s.className="snap";deck.append(s);w._snap=s;
- const bt=document.createElement("button");bt.innerHTML=`<span>${w.dataset.name}</span><i></i>`;bt.setAttribute("aria-label",`Go to ${w.dataset.name}`);
- bt.onclick=()=>scrollTo({top:deck.offsetTop+w._snap.offsetTop,behavior:still?"auto":"smooth"});rail.append(bt)});
-const dots=[...rail.children];
-function placeSnaps(){wins.forEach((w,i)=>w._snap.style.top=((i+1)/N*span())+"px")}
-let cur=0,target=0,raf=0;
-function read(){const r=deck.getBoundingClientRect();target=clamp(-r.top/span())*N;
- rail.classList.toggle("show",r.top<innerHeight*.4&&r.bottom>innerHeight*.6);
- pitch.style.transform=`rotateX(${64+clamp(scrollY/innerHeight)*20}deg)`;pitch.style.opacity=.5*(1-clamp(scrollY/innerHeight));
- if(!raf)raf=requestAnimationFrame(tick)}
-function tick(){cur+=(target-cur)*.18;if(Math.abs(target-cur)<.0015)cur=target;draw(cur);raf=cur===target?0:requestAnimationFrame(tick)}
-function draw(f){
- wins.forEach((w,i)=>{
-  const e=ease(clamp((f-i)/.75)),open=ease(clamp((f-i-.25)/.6)),back=clamp(f-i-1,0,2.5);
-  w.style.zIndex=i;w.style.visibility=e<.01||back>2.4?"hidden":"visible";
-  w.style.transform=`translate3d(0,${(1-e)*70-back*5}vh,${-back*180}px) rotateX(${(1-e)*55-back*3}deg)`;
-  w.style.clipPath=open>.999?"none":`inset(0 0 calc((100% - 46px) * ${1-open}) 0 round 18px)`;
-  w.style.setProperty("--dim",(back*.32).toFixed(3));
-  const v=w.querySelector("video");if(v){const on=open>.8&&back<.35;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()}
-  if(w.dataset.name==="About")w.style.setProperty("--grow",open>.7?1:0);
-  dots[i].classList.toggle("on",Math.round(f)-1===i||(i===N-1&&f>N-.5));
- })}
-if(still){deck.style.height="auto";deck.querySelector(".view").style.cssText="position:static;height:auto;display:grid;gap:24px;padding:24px 0";
- wins.forEach(w=>{w.style.cssText="position:relative;left:auto;top:auto;margin:0 auto";w.style.setProperty("--grow",1)})}
-else{placeSnaps();addEventListener("scroll",read,{passive:true});addEventListener("resize",()=>{placeSnaps();read()});read();cur=target;draw(cur)}
+/* the route: a trail through every pin, drawn as you scroll */
+const route=$("#route"),svg=$("#trail"),stops=[...document.querySelectorAll("[data-stop]")],pins=stops.map(s=>s.querySelector(".pin"));
+const done=$("#done"),ghost=$("#ghost"),next=$("#next"),mask=$("#maskpath"),prog=$("#prog");
+let L=0,samples=[],centers=[];
+function curve(pts){let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],m=(b[1]-a[1])/2;d+=` C${a[0]} ${a[1]+m} ${b[0]} ${b[1]-m} ${b[0]} ${b[1]}`}return d}
+function layout(){
+ const r=route.getBoundingClientRect();svg.setAttribute("height",route.offsetHeight);svg.style.height=route.offsetHeight+"px";
+ centers=pins.map(p=>{const q=p.getBoundingClientRect();return[q.left-r.left+q.width/2,q.top-r.top+q.height/2]});
+ const main=centers.slice(0,-1),d=curve(main);
+ [done,ghost,mask].forEach(p=>p.setAttribute("d",d));next.setAttribute("d",curve(centers.slice(-2)));
+ L=done.getTotalLength();samples=[];for(let l=0;l<=L;l+=8){samples.push([l,done.getPointAtLength(l).y])}samples.push([L,done.getPointAtLength(L).y]);
+ mask.style.strokeDasharray=L;update()}
+function update(){
+ const r=route.getBoundingClientRect(),y=innerHeight*.62-r.top;let l=0;
+ for(const[sl,sy]of samples){if(sy<=y)l=sl;else break}
+ if(still)l=L;
+ mask.style.strokeDashoffset=L-l;prog.style.width=(L?l/L*100:0)+"%";
+ stops.forEach((s,i)=>s.classList.toggle("reached",centers[i]&&centers[i][1]<=y))}
+addEventListener("scroll",()=>requestAnimationFrame(update),{passive:true});
+addEventListener("resize",layout);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+stops.forEach(s=>io.observe(s));
+/* layout after fonts and images settle, and again as stops finish moving in */
+layout();document.fonts&&document.fonts.ready.then(layout);addEventListener("load",layout);
+stops.forEach(s=>s.addEventListener("transitionend",e=>{if(e.target===s)layout()}));
+new ResizeObserver(layout).observe(route);
 
 /* project data, from the repositories' code and READMEs */
 const CASES={
