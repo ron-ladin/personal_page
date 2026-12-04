@@ -25,13 +25,24 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 </head>
 <body>
 <a class="skip" href="#route">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 17.5l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5M12 12.5 6.5 17M12 12.5l5.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7.5v9M18 11.5c0 4-6 3-12 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
 
 <style>
 /* Map plan: the page is one long route. A dotted amber trail is drawn as you scroll; each stop adds
    content below the last. The final leg to the treasure stays dashed: not travelled yet. */
 .topo{position:fixed;inset:0;z-index:-1;opacity:.13;pointer-events:none}
 .topo path{fill:none;stroke:var(--amber);stroke-width:1}
-.bar{position:fixed;inset:0 0 auto;z-index:20;background:#140f17ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{position:fixed;inset:0 0 auto;z-index:20;background:#140f17ee;backdrop-filter:blur(8px)}
 .bar .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px clamp(14px,4vw,40px)}
 .bar .brand{font:500 1.15rem Fraunces,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
 .bar .brand small{display:block;font:500 12px Manrope,sans-serif;color:var(--amber)}
@@ -66,12 +77,10 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 <nav class="bar" aria-label="Jump to"><div class="in">
 <a class="brand" href="#top">Ron Ladin<small>Software developer</small></a>
 <ol id="jump">
-<li><a href="#s2">Why software</a></li>
-<li><a href="#s3">Education</a></li>
-<li><a href="#s4">Grades</a></li>
-<li><a href="#s5">Projects</a></li>
-<li><a href="#s6">How I work</a></li>
-<li><a class="cta" href="#treasure">Contact</a></li>
+<li><a href="#academics">Academics</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#drives">What drives me</a></li>
+<li><a class="cta" href="#contact">Contact</a></li>
 </ol></div><div class="track" aria-hidden="true"><i id="prog"></i></div></nav>
 
 <style>
@@ -80,60 +89,39 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 .top .compass{margin:0 0 22px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:90px}.top p{margin:18px auto 0}.top .compass{margin:0 auto 18px}}
 .mapwrap{position:relative;width:100%;max-width:640px;justify-self:center;filter:drop-shadow(0 30px 40px #000a)}
-.map{position:relative;aspect-ratio:600/450;clip-path:inset(0 50% 0 50%);animation:unroll 1.5s .3s cubic-bezier(.6,.05,.25,1) forwards}
+.map{position:relative;aspect-ratio:600/450;clip-path:inset(0 50% 0 50%)}
+.run .map{animation:unroll 1.5s .3s cubic-bezier(.6,.05,.25,1) forwards}
 .map svg{display:block;width:100%;height:100%}
 @keyframes unroll{to{clip-path:inset(0 0 0 0)}}
-.roll{position:absolute;top:-2%;width:3.4%;height:104%;border-radius:14px;background:linear-gradient(90deg,#6e4a24,#d9b57a 35%,#f0d9a8 50%,#c49a5c 70%,#5c3a18);left:48.3%;animation:rollL 1.5s .3s cubic-bezier(.6,.05,.25,1) forwards;box-shadow:0 6px 12px #0008}
-.roll.r{animation-name:rollR}
+.roll{position:absolute;top:-2%;width:3.4%;height:104%;border-radius:14px;background:linear-gradient(90deg,#6e4a24,#d9b57a 35%,#f0d9a8 50%,#c49a5c 70%,#5c3a18);left:48.3%;box-shadow:0 6px 12px #0008}
+.run .roll{animation:rollL 1.5s .3s cubic-bezier(.6,.05,.25,1) forwards}.run .roll.r{animation-name:rollR}
 @keyframes rollL{to{left:-1.7%}}@keyframes rollR{to{left:98.3%}}
 .map .route{stroke-dasharray:8 9;stroke-dashoffset:0}
-.map .draw{animation:draw 2.6s 1.7s ease-in-out both}
+.map .draw{clip-path:inset(0 100% 0 0)}.run .map .draw{animation:draw 2.6s 1.7s ease-in-out both}
 @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.map .ico{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.map .ico{opacity:0;transform-box:fill-box;transform-origin:center}.run .map .ico{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
-.map .xm{animation:pop .6s 4.4s cubic-bezier(.3,1.6,.5,1) both,pulse 2.4s 5s ease-in-out infinite}
+.map .xm{opacity:0}.run .map .xm{animation:pop .6s 4.4s cubic-bezier(.3,1.6,.5,1) both,pulse 2.4s 5s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .map a{cursor:pointer}.map a:hover .ico,.map a:focus .ico{filter:drop-shadow(0 0 6px #fff8)}
-@media (prefers-reduced-motion:reduce){.map{clip-path:none}.roll{display:none}.map .ico,.map .xm{opacity:1}}
+@media (prefers-reduced-motion:reduce){.map,.map .draw{clip-path:none!important}.map .xm{opacity:1}.roll{display:none}.map .ico,.map .xm{opacity:1}}
 </style>
 <header class="top" id="top">
 <div>
-<svg class="compass" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><circle cx="42" cy="42" r="30" stroke-dasharray="2 5"/><path class="n" d="M42 10 L48 42 L42 38 L36 42Z"/><path d="M42 74 L48 42 L42 46 L36 42Z"/></svg>
-<p class="role">Open to work</p>
+<p class="role"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Open to work</p>
 <h1>Ron Ladin</h1>
-<p class="aim">Software developer, looking for my first role in backend or networking. Full-time or as a student.</p>
-<p class="soft">Third-year Software Engineering at Bar-Ilan. Below is the route that brought me here, from the moment software clicked to the projects I built.</p>
-<div class="row hero-cta"><a class="btn fill" href="#s5">Skip to the projects</a><a class="btn" href="#treasure">Contact me</a></div>
-<a class="go" href="#s2">Or follow the whole route<i></i></a>
+<p class="aim">Software developer, looking for my first role in backend or networking.</p>
+<p class="soft passion">I love the moment a hard problem turns into working software. So far that's an exam scheduler for a whole university, a multithreaded C++ file server, and apps my family uses every day.</p>
+<div class="row hero-cta"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#academics">Academics</a><a class="btn" href="#contact">Contact me</a></div>
 </div>
-<div class="mapwrap">
-<div class="map">
-<svg viewBox="0 0 600 450" role="img" aria-label="A treasure map of Ron's route: the moment it clicked, Bar-Ilan, grades, projects, and an X for the next stop">
-<defs>
-<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .15  0 0 0 .22 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
-<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
-<radialGradient id="burn" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#e9d3a4"/><stop offset="85%" stop-color="#c9a466"/><stop offset="100%" stop-color="#7a5225"/></radialGradient>
-<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4a3" stop-opacity=".55"/><stop offset="1" stop-color="#93a98d" stop-opacity=".5"/></linearGradient>
-</defs>
-<g filter="url(#rough)"><rect x="6" y="6" width="588" height="438" rx="10" fill="url(#burn)" filter="url(#paper)"/></g>
-<rect x="6" y="6" width="588" height="438" rx="10" fill="url(#sea)" opacity=".55"/>
-<g filter="url(#rough)"><path d="M70 330 C40 270 80 200 140 180 C170 120 260 90 320 120 C380 70 480 60 530 110 C575 160 560 230 520 260 C540 320 500 390 420 395 C350 420 260 400 200 405 C130 410 80 380 70 330Z" fill="#e6cf9c" stroke="#5a3b1f" stroke-width="2.2"/></g>
-<g fill="none" stroke="#5a3b1f" stroke-width="1.4" opacity=".55"><path d="M40 90 q10 -8 20 0 t20 0"/><path d="M500 410 q10 -8 20 0 t20 0"/><path d="M30 420 q10 -8 20 0 t20 0"/><path d="M200 50 q10 -8 20 0 t20 0"/><path d="M560 300 q8 -6 16 0"/></g>
-<g fill="#cfb27a" stroke="#5a3b1f" stroke-width="1.6"><path d="M350 180 l18 -30 l18 30z"/><path d="M372 182 l14 -22 l14 22z"/><path d="M240 170 l14 -24 l14 24z"/></g>
-<g stroke="#5a3b1f" stroke-width="2" fill="none"><path d="M560 120 c-2 -20 0 -30 4 -42"/><path d="M564 80 c-10 -6 -22 -2 -26 6 M564 80 c8 -10 22 -10 28 -2 M564 80 c-4 -12 -14 -18 -24 -16 M564 80 c10 -4 20 2 22 10"/></g>
-<g transform="translate(70 70)" stroke="#5a3b1f" fill="none" stroke-width="1.6"><circle r="26" opacity=".8"/><path d="M0 -34 L6 0 L0 34 L-6 0Z" fill="#5a3b1f" opacity=".85"/><path d="M-34 0 L0 5 L34 0 L0 -5Z" opacity=".7"/><text y="-38" text-anchor="middle" font-family="Georgia" font-size="13" fill="#5a3b1f" stroke="none">N</text></g>
-<text x="300" y="40" text-anchor="middle" font-family="Georgia" font-size="22" fill="#5a3b1f" opacity=".9">The route so far</text>
-<g class="draw"><path class="route" d="M190 255 C230 235 280 330 300 325 C330 315 350 230 380 205 C420 175 450 280 470 290" fill="none" stroke="#8b1e1e" stroke-width="3.2" stroke-linecap="round"/></g>
-<path d="M470 290 C500 250 500 170 525 130" fill="none" stroke="#8b1e1e" stroke-width="2.2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".7" class="draw"/>
-<a href="#s2"><g class="ico" style="animation-delay:2.5s"><circle cx="190" cy="255" r="14" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><path d="M190 246 v4 M182 250 l3 3 M198 250 l-3 3 M186 258 a5 5 0 1 1 8 0 v4 h-8z" stroke="#5a3b1f" stroke-width="1.8" fill="none"/><text x="190" y="232" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">It clicked</text></g></a>
-<a href="#s3"><g class="ico" style="animation-delay:3s"><circle cx="300" cy="325" r="15" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><path d="M289 322 l11 -7 l11 7z M291 324 v8 M296 324 v8 M304 324 v8 M309 324 v8 M288 334 h24" stroke="#5a3b1f" stroke-width="1.8" fill="none"/><text x="300" y="358" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Bar-Ilan</text></g></a>
-<a href="#s4"><g class="ico" style="animation-delay:3.5s"><circle cx="380" cy="205" r="15" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><text x="380" y="210" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="700" fill="#8b1e1e">97</text><text x="380" y="240" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Grades</text></g></a>
-<a href="#s5"><g class="ico" style="animation-delay:4s"><circle cx="470" cy="290" r="15" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><path d="M463 285 l-5 5 5 5 M477 285 l5 5 -5 5 M472 283 l-4 14" stroke="#5a3b1f" stroke-width="1.8" fill="none"/><text x="470" y="323" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Projects</text></g></a>
-<a href="#treasure"><g class="xm" style="transform-box:fill-box;transform-origin:center"><path d="M513 118 l24 24 M537 118 l-24 24" stroke="#8b1e1e" stroke-width="5" stroke-linecap="round"/></g><text x="525" y="110" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Next</text></a>
-</svg>
-</div>
-<span class="roll" aria-hidden="true"></span><span class="roll r" aria-hidden="true"></span>
-</div>
+<aside class="snap" aria-label="At a glance">
+<p class="snaphead"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span>ron@resume:~$ <b>summary</b></span></p>
+<a class="srow" href="#academics"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><span><b>B.Sc. Software Engineering, Bar-Ilan</b>3rd year, GPA 85, graduating summer 2028</span></a>
+<a class="srow" href="#academics"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><span><b>Top grades</b>Computer Structure 97, Operating Systems 94, Advanced Programming 94</span></a>
+<a class="srow" href="#projects"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span><b>Projects</b>An exam scheduler for a whole university (team of 5), a Google Drive-style system with a C++ server (team of 2), and two AI-built apps my family uses</span></a>
+<a class="srow" href="#drives"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span><b>Stack</b>Python, C++, Java, C, JavaScript, Node.js, React, MongoDB, Docker, Linux</span></a>
+<a class="srow" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><span><b>Looking for</b>Backend or networking, full-time or as a student</span></a>
+</aside>
 </header>
 
 
@@ -156,24 +144,31 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 @media(max-width:760px){.stop,.stop.right{grid-template-columns:34px minmax(0,1fr);gap:12px;margin:0 0 80px}.pin{width:34px;height:34px;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.stop{opacity:1;transform:none}}
 </style>
+<style>
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;color:var(--amber)}
+.role{display:inline-flex!important;align-items:center;gap:8px}
+.top{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;min-height:auto!important;padding-bottom:70px!important}
+.passion{max-width:52ch;margin-top:14px!important}
+.snap{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 30px 60px -30px #000;font-size:15px}
+.snaphead{display:flex;align-items:center;gap:10px;margin:0!important;padding:10px 14px 12px;border-bottom:1px solid var(--line);font:500 14px ui-monospace,Menlo,Consolas,monospace;color:var(--soft)}
+.snaphead b{color:var(--amber);font-weight:500}
+.srow{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;color:var(--soft);text-decoration:none;transition:background .2s}
+.srow+.srow{border-top:1px solid #ffffff0a}
+.srow:hover,.srow:focus-visible{background:#ffffff08}
+.srow .ic{width:38px;height:38px;padding:8px;border-radius:10px;background:#f0b2641a}
+.srow b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.pin .ic{width:22px;height:22px;color:var(--soft);transition:color .5s}.stop.reached .pin .ic{color:var(--amber)}
+.gk{display:flex;align-items:center;gap:8px;margin:0 0 6px!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}.two .panel{margin:0}.two h3{display:flex;align-items:center;gap:10px;font-size:1.4rem;margin-bottom:8px}
+.mapnext{max-width:560px;margin:20px 0 10px}.mapnext .kicker{margin-bottom:10px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)!important;text-align:left!important;padding-top:130px!important}.top p{margin-left:0!important}.hero-cta{justify-content:flex-start!important}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.pin .ic{width:17px;height:17px}}
+</style>
 <main id="route">
 <svg class="trail" id="trail" aria-hidden="true"><defs><mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path id="maskpath" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></mask></defs>
 <path class="ghost" id="ghost"/><path class="done" id="done" mask="url(#reveal)"/><path class="next" id="next"/></svg>
 
-<section class="stop" data-stop id="s2">
-<div class="pin">1</div>
-<div><p class="kicker">Why software</p>
-<h2>The moment it clicked</h2>
-<p>What pulled me in was solving hard problems. You think something through, and suddenly there's a finished product you didn't believe you could build. At first it felt like magic.</p>
-</div></section>
 
-<section class="stop right" data-stop id="s3">
-<div class="pin">2</div>
-<div><p class="kicker">2024 to 2028</p>
-<h2>Software Engineering at Bar-Ilan</h2>
-<p>B.Sc. at the Alexander Kofkin Faculty of Engineering. I'm in my third year, with four semesters to go, and I graduate in summer 2028.</p>
-<div class="facts"><span><b>GPA</b> 85</span><span><b>3rd</b> year</span><span>Now taking <b>Computer Networking</b></span></div>
-</div></section>
 
 <style>
 .grades{display:grid;gap:14px}
@@ -184,17 +179,7 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 .stop.in .gr i::after{width:calc(var(--v) * 1%)}
 .gr small{grid-column:1/-1;color:var(--soft);font-size:14px}
 </style>
-<section class="stop" data-stop id="s4">
-<div class="pin">3</div>
-<div><p class="kicker">Courses that shaped me</p>
-<h2>The grades that mattered</h2>
-<div class="panel grades">
-<div class="gr" style="--v:97"><span>Computer Structure</span><b>97</b><i></i><small>How a computer runs code: number representation, logic circuits, the CPU and its datapath, assembly, and memory and caches.</small></div>
-<div class="gr" style="--v:94"><span>Operating Systems</span><b>94</b><i></i><small>Linux internals, processes and threads, synchronization, signals, scheduling, memory management, Bash.</small></div>
-<div class="gr" style="--v:94"><span>Advanced Programming</span><b>94</b><i></i><small>The course where the Cloud File Manager was built, exercise by exercise: a multithreaded C++ TCP server, then a Node.js API with MongoDB, and web and mobile clients.</small></div>
-<div class="gr" style="--v:89"><span>Object-Oriented Programming (Java)</span><b>89</b><i></i><small>Classes, interfaces, inheritance and polymorphism in Java, and the design patterns that come with them.</small></div>
-<div class="gr" style="--v:87"><span>Foundations of Software Engineering</span><b>87</b><i></i><small>Requirements, UML design, testing, and building software as a team.</small></div>
-</div></div></section>
+
 
 <style>
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
@@ -212,48 +197,12 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.stats span{border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:13px;color:var(--soft)}.stats b{color:var(--ink)}
 @media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:1fr}}
 </style>
-<section class="stop right" data-stop id="s5" style="max-width:1000px">
-<div class="pin">4</div>
-<div><p class="kicker">What I built</p>
-<h2>Projects</h2>
-<div class="panel">
-<div class="proj">
-<div><h3>Syncademic</h3>
-<p class="soft">An app that builds conflict-free exam timetables for a whole university, in a team of five. The hard part was producing so many options in a short time. It was also my first project with Claude as a real partner: when the app got too slow, we traced it to the same processing running twice, in two places, because a definition wasn't written clearly and precisely enough.</p>
-<div class="stats"><span><b>6</b> layers</span><span><b>971</b> tests</span><span>Python, PyQt6</span></div>
-<div class="row"><button class="btn fill" data-case="sync">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">Code</a></div></div>
-<button class="play wide" data-player="sync" aria-label="Play the full Syncademic demo"><img src="syncademic.jpg" alt="Syncademic showing a full exam timetable"><span class="pill">Watch the full demo, step by step</span></button>
-<div class="glance"><p class="kicker">How it works, at a glance</p><div data-glance="syncFlow"></div></div>
-</div>
-<div class="proj">
-<div><h3>Cloud File Manager</h3>
-<p class="soft">A Google Drive-inspired system, with a partner. Web and mobile clients, a Node.js API with MongoDB, and a multithreaded C++ server that compresses and stores the files.</p>
-<div class="stats"><span><b>5</b> layers</span><span>C++, Node.js, React Native</span><span>Docker</span></div>
-<div class="row"><button class="btn fill" data-case="drive">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">Code</a></div></div>
-<button class="play phone" data-case="drive" aria-label="Open the Cloud File Manager breakdown"><img src="drive-1.jpg" alt="My Drive screen of the mobile app"><span class="pill">Open the breakdown</span></button>
-<div class="glance"><p class="kicker">How it works, at a glance</p><div data-glance="drive"></div></div>
-</div>
-<div class="proj" style="display:block">
-<h3>Built with AI, for real people</h3>
-<p class="soft">I describe the need, choose the design and test the result, and Claude writes the code. Both apps install on a phone. Their interface is in Hebrew.</p>
-<div class="duo">
-<div><button class="play phone" data-player="baby" aria-label="Play the Baby Log demo"><img src="baby.jpg" alt="Baby Log today screen"><span class="pill">Watch</span></button><h4>Baby Log</h4><p>My sister needed a way to keep track of her baby. Today the whole family uses it: both parents, the grandparents and the uncles.</p><div class="row" style="justify-content:center"><a class="btn" href="https://ron-ladin.github.io/baby" target="_blank" rel="noopener">Open</a></div></div>
-<div><button class="play phone" data-player="fitlog" aria-label="Play the Fitness Log demo"><img src="fitlog.jpg" alt="Fitness Log home screen"><span class="pill">Watch</span></button><h4>Fitness Log</h4><p>My own training log: last session's weights, runs, and meals from Israel's food database or a barcode scan.</p><div class="row" style="justify-content:center"><a class="btn" href="https://ron-ladin.github.io/fitlog" target="_blank" rel="noopener">Open</a></div></div>
-</div></div>
-</div></div></section>
 
-<section class="stop" data-stop id="s6">
-<div class="pin">5</div>
-<div><p class="kicker">How I work</p>
-<h2>Plan first, then code</h2>
-<p>The modules, the edge cases and the tests come before the first line of code. I use Claude every day to plan, design and pair on code, and I don't merge anything I can't explain.</p>
-<div class="facts"><span>Python</span><span>Java</span><span>C</span><span>C++</span><span>JavaScript</span><span>Node.js</span><span>React</span><span>FastAPI</span><span>MongoDB</span><span>Docker</span><span>Linux</span><span>Hebrew, English</span></div>
-</div></section>
 
 <style>
-#treasure{margin-bottom:40px}
-#treasure .pin{border-style:dashed;font-size:1rem}
-#treasure.reached .pin{border-style:dashed}
+#contact{margin-bottom:40px}
+#contact .pin{border-style:dashed;font-size:1rem}
+#contact.reached .pin{border-style:dashed}
 .xmark{font-family:Fraunces,serif}
 .chest{border:1px dashed var(--amber);background:transparent}
 .chest .big{font-size:clamp(1.1rem,2.2vw,1.4rem);overflow-wrap:anywhere;margin-top:10px}
@@ -288,11 +237,92 @@ a{color:var(--amber);text-underline-offset:4px}:focus-visible{outline:2px solid 
 .openbtn{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
-<section class="stop" id="treasure" data-stop>
+<section class="stop" data-stop id="academics">
+<div class="pin"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></div>
+<div><p class="kicker">Academics</p>
+<h2>Software Engineering at Bar-Ilan</h2>
+<p>B.Sc. at the Alexander Kofkin Faculty of Engineering, 2024 to 2028. I'm in my third year and graduate in summer 2028. This semester I'm taking Computer Networking.</p>
+<div class="facts"><span><b>GPA</b> 85</span><span><b>3rd</b> year</span><span><b>Graduating</b> summer 2028</span></div>
+<div class="panel grades"><p class="kicker gk"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>The grades that mattered</p>
+<div class="gr" style="--v:97"><span>Computer Structure</span><b>97</b><i></i><small>How a computer runs code: number representation, logic circuits, the CPU and its datapath, assembly, and memory and caches.</small></div>
+<div class="gr" style="--v:94"><span>Operating Systems</span><b>94</b><i></i><small>Linux internals, processes and threads, synchronization, signals, scheduling, memory management, Bash.</small></div>
+<div class="gr" style="--v:94"><span>Advanced Programming</span><b>94</b><i></i><small>The course where the Cloud File Manager was built, exercise by exercise: a multithreaded C++ TCP server, then a Node.js API with MongoDB, and web and mobile clients.</small></div>
+<div class="gr" style="--v:89"><span>Object-Oriented Programming (Java)</span><b>89</b><i></i><small>Classes, interfaces, inheritance and polymorphism in Java, and the design patterns that come with them.</small></div>
+<div class="gr" style="--v:87"><span>Foundations of Software Engineering</span><b>87</b><i></i><small>Requirements, UML design, testing, and building software as a team.</small></div>
+</div>
+</div></section>
+<section class="stop" data-stop id="projects" style="max-width:1100px">
+<div class="pin"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></div>
+<div><p class="kicker">What I built</p>
+<h2>Projects</h2>
+<div class="panel">
+<div class="proj">
+<div><h3>Syncademic</h3>
+<p class="soft">An app that builds conflict-free exam timetables for a whole university, in a team of five. The hard part was producing so many options in a short time. It was also my first project with Claude as a real partner: when the app got too slow, we traced it to the same processing running twice, in two places, because a definition wasn't written clearly and precisely enough.</p>
+<div class="stats"><span><b>6</b> layers</span><span><b>971</b> tests</span><span>Python, PyQt6</span></div>
+<div class="row"><button class="btn fill" data-case="sync">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin/examSchedule" target="_blank" rel="noopener">Code</a></div></div>
+<button class="play wide" data-player="sync" aria-label="Play the full Syncademic demo"><img src="syncademic.jpg" alt="Syncademic showing a full exam timetable"><span class="pill">Watch the full demo, step by step</span></button>
+<div class="glance"><p class="kicker">How it works, at a glance</p><div data-glance="syncFlow"></div></div>
+</div>
+<div class="proj">
+<div><h3>Cloud File Manager</h3>
+<p class="soft">A Google Drive-inspired system, with a partner. Web and mobile clients, a Node.js API with MongoDB, and a multithreaded C++ server that compresses and stores the files.</p>
+<div class="stats"><span><b>5</b> layers</span><span>C++, Node.js, React Native</span><span>Docker</span></div>
+<div class="row"><button class="btn fill" data-case="drive">See the breakdown</button><a class="btn" href="https://github.com/ron-ladin6/Advanced-Systems-Programming1" target="_blank" rel="noopener">Code</a></div></div>
+<button class="play phone" data-case="drive" aria-label="Open the Cloud File Manager breakdown"><img src="drive-1.jpg" alt="My Drive screen of the mobile app"><span class="pill">Open the breakdown</span></button>
+<div class="glance"><p class="kicker">How it works, at a glance</p><div data-glance="drive"></div></div>
+</div>
+<div class="proj" style="display:block">
+<h3>Built with AI, for real people</h3>
+<p class="soft">I describe the need, choose the design and test the result, and Claude writes the code. Both apps install on a phone. Their interface is in Hebrew.</p>
+<div class="duo">
+<div><button class="play phone" data-player="baby" aria-label="Play the Baby Log demo"><img src="baby.jpg" alt="Baby Log today screen"><span class="pill">Watch</span></button><h4>Baby Log</h4><p>My sister needed a way to keep track of her baby. Today the whole family uses it: both parents, the grandparents and the uncles.</p><div class="row" style="justify-content:center"><a class="btn" href="https://ron-ladin.github.io/baby" target="_blank" rel="noopener">Open</a></div></div>
+<div><button class="play phone" data-player="fitlog" aria-label="Play the Fitness Log demo"><img src="fitlog.jpg" alt="Fitness Log home screen"><span class="pill">Watch</span></button><h4>Fitness Log</h4><p>My own training log: last session's weights, runs, and meals from Israel's food database or a barcode scan.</p><div class="row" style="justify-content:center"><a class="btn" href="https://ron-ladin.github.io/fitlog" target="_blank" rel="noopener">Open</a></div></div>
+</div></div>
+</div></div></section>
+<section class="stop" data-stop id="drives">
+<div class="pin"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></div>
+<div><p class="kicker">What drives me</p>
+<h2>Hard problems, working software</h2>
+<div class="two">
+<div class="panel"><h3><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Why software</h3><p>What pulled me in was solving hard problems. You think something through, and suddenly there's a finished product you didn't believe you could build. At first it felt like magic.</p></div>
+<div class="panel"><h3><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg>How I work</h3><p>The modules, the edge cases and the tests come before the first line of code. I use Claude every day to plan, design and pair on code, and I don't merge anything I can't explain.</p></div>
+</div>
+<div class="facts"><span>Python</span><span>C++</span><span>Java</span><span>C</span><span>JavaScript</span><span>Node.js</span><span>React</span><span>React Native</span><span>FastAPI</span><span>MongoDB</span><span>Docker</span><span>Linux</span><span>Bash</span><span>Git</span><span>pytest</span></div>
+</div></section>
+<section class="stop" id="contact" data-stop>
 <div class="pin xmark" aria-hidden="true">✕</div>
 <div><p class="kicker">Not reached yet</p>
 <h2>The treasure: a team to learn from</h2>
 <p>I'm looking for a team I can learn from and grow with, as a backend or networking developer, where AI is part of the daily work. Full-time or as a student. This part of the map is still dashed.</p>
+<div class="mapnext"><p class="kicker">The route so far</p><div class="mapwrap" id="mapwrap">
+<div class="map">
+<svg viewBox="0 0 600 450" role="img" aria-label="A treasure map of Ron's route: the moment it clicked, Bar-Ilan, grades, projects, and an X for the next stop">
+<defs>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .15  0 0 0 .22 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<radialGradient id="burn" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#e9d3a4"/><stop offset="85%" stop-color="#c9a466"/><stop offset="100%" stop-color="#7a5225"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4a3" stop-opacity=".55"/><stop offset="1" stop-color="#93a98d" stop-opacity=".5"/></linearGradient>
+</defs>
+<g filter="url(#rough)"><rect x="6" y="6" width="588" height="438" rx="10" fill="url(#burn)" filter="url(#paper)"/></g>
+<rect x="6" y="6" width="588" height="438" rx="10" fill="url(#sea)" opacity=".55"/>
+<g filter="url(#rough)"><path d="M70 330 C40 270 80 200 140 180 C170 120 260 90 320 120 C380 70 480 60 530 110 C575 160 560 230 520 260 C540 320 500 390 420 395 C350 420 260 400 200 405 C130 410 80 380 70 330Z" fill="#e6cf9c" stroke="#5a3b1f" stroke-width="2.2"/></g>
+<g fill="none" stroke="#5a3b1f" stroke-width="1.4" opacity=".55"><path d="M40 90 q10 -8 20 0 t20 0"/><path d="M500 410 q10 -8 20 0 t20 0"/><path d="M30 420 q10 -8 20 0 t20 0"/><path d="M200 50 q10 -8 20 0 t20 0"/><path d="M560 300 q8 -6 16 0"/></g>
+<g fill="#cfb27a" stroke="#5a3b1f" stroke-width="1.6"><path d="M350 180 l18 -30 l18 30z"/><path d="M372 182 l14 -22 l14 22z"/><path d="M240 170 l14 -24 l14 24z"/></g>
+<g stroke="#5a3b1f" stroke-width="2" fill="none"><path d="M560 120 c-2 -20 0 -30 4 -42"/><path d="M564 80 c-10 -6 -22 -2 -26 6 M564 80 c8 -10 22 -10 28 -2 M564 80 c-4 -12 -14 -18 -24 -16 M564 80 c10 -4 20 2 22 10"/></g>
+<g transform="translate(70 70)" stroke="#5a3b1f" fill="none" stroke-width="1.6"><circle r="26" opacity=".8"/><path d="M0 -34 L6 0 L0 34 L-6 0Z" fill="#5a3b1f" opacity=".85"/><path d="M-34 0 L0 5 L34 0 L0 -5Z" opacity=".7"/><text y="-38" text-anchor="middle" font-family="Georgia" font-size="13" fill="#5a3b1f" stroke="none">N</text></g>
+<text x="300" y="40" text-anchor="middle" font-family="Georgia" font-size="22" fill="#5a3b1f" opacity=".9">The route so far</text>
+<g class="draw"><path class="route" d="M190 255 C230 235 280 330 300 325 C330 315 350 230 380 205 C420 175 450 280 470 290" fill="none" stroke="#8b1e1e" stroke-width="3.2" stroke-linecap="round"/></g>
+<path d="M470 290 C500 250 500 170 525 130" fill="none" stroke="#8b1e1e" stroke-width="2.2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".7" class="draw"/>
+<a href="#drives"><g class="ico" style="animation-delay:2.5s"><circle cx="190" cy="255" r="14" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><path d="M190 246 v4 M182 250 l3 3 M198 250 l-3 3 M186 258 a5 5 0 1 1 8 0 v4 h-8z" stroke="#5a3b1f" stroke-width="1.8" fill="none"/><text x="190" y="232" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">It clicked</text></g></a>
+<a href="#academics"><g class="ico" style="animation-delay:3s"><circle cx="300" cy="325" r="15" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><path d="M289 322 l11 -7 l11 7z M291 324 v8 M296 324 v8 M304 324 v8 M309 324 v8 M288 334 h24" stroke="#5a3b1f" stroke-width="1.8" fill="none"/><text x="300" y="358" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Bar-Ilan</text></g></a>
+<a href="#academics"><g class="ico" style="animation-delay:3.5s"><circle cx="380" cy="205" r="15" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><text x="380" y="210" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="700" fill="#8b1e1e">97</text><text x="380" y="240" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Grades</text></g></a>
+<a href="#projects"><g class="ico" style="animation-delay:4s"><circle cx="470" cy="290" r="15" fill="#f7eedb" stroke="#5a3b1f" stroke-width="2"/><path d="M463 285 l-5 5 5 5 M477 285 l5 5 -5 5 M472 283 l-4 14" stroke="#5a3b1f" stroke-width="1.8" fill="none"/><text x="470" y="323" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Projects</text></g></a>
+<a href="#contact"><g class="xm" style="transform-box:fill-box;transform-origin:center"><path d="M513 118 l24 24 M537 118 l-24 24" stroke="#8b1e1e" stroke-width="5" stroke-linecap="round"/></g><text x="525" y="110" text-anchor="middle" font-family="Georgia" font-size="12" fill="#5a3b1f">Next</text></a>
+</svg>
+</div>
+<span class="roll" aria-hidden="true"></span><span class="roll r" aria-hidden="true"></span>
+</div></div>
 <div class="vault locked" id="vault" aria-hidden="true">
 <div class="rays"></div><div class="glow"></div>
 <i class="coin" style="--x:-140px;--y:-170px;animation-delay:.45s"></i><i class="coin" style="--x:120px;--y:-190px;animation-delay:.55s"></i><i class="coin" style="--x:-60px;--y:-230px;animation-delay:.6s"></i><i class="coin" style="--x:170px;--y:-110px;animation-delay:.7s"></i><i class="coin" style="--x:40px;--y:-250px;animation-delay:.75s"></i><i class="coin" style="--x:-190px;--y:-90px;animation-delay:.85s"></i><i class="coin" style="--x:90px;--y:-140px;animation-delay:.9s"></i>
@@ -441,6 +471,8 @@ addEventListener("scroll",()=>requestAnimationFrame(update),{passive:true});
 addEventListener("resize",layout);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
 stops.forEach(s=>io.observe(s));
+/* the map unrolls when it comes into view */
+const mw=$("#mapwrap");if(still)mw.classList.add("run");else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){mw.classList.add("run");o.disconnect()}}),{threshold:.35}).observe(mw);
 /* the chest opens when you reach it */
 const vault=$("#vault");let opened=false;
 const openChest=()=>{if(opened)return;opened=true;vault.classList.remove("locked");vault.classList.add("open")};
